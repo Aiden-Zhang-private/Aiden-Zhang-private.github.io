@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" media="print" onload="this.media='all'">
+<style>
+  @font-face { font-family: "Courgette"; src: url("fonts/courgette.woff2") format("woff2"); font-display: swap; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage canvas { display: block; touch-action: none; }
+  #replay {
+    position: fixed; left: 16px; bottom: 16px; min-height: 40px; padding: 0 16px; border-radius: 20px;
+    border: 1px solid rgba(243, 214, 143, .35); background: rgba(8, 16, 36, .45); color: #f3d68f;
+    font: 15px/1 system-ui, -apple-system, "PingFang SC", sans-serif; cursor: pointer; opacity: .75;
+  }
+  #replay:hover, #replay:focus-visible { opacity: 1; outline: none; border-color: rgba(243, 214, 143, .8); }
+  @media (max-width: 600px) { #replay { bottom: auto; top: 14px; left: 14px; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="fade" style="position:fixed;inset:0;background:#000;pointer-events:none;opacity:1"></div>
+<button id="replay" type="button">重播</button>
+<script src="app.js"></script>
+</body>
+</html>

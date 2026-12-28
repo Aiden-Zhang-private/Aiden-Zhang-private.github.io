@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cross-asset attention · Yunxu (Aiden) Zhang</title>
+<style>
+:root{
+  --bg:#000; --raise:rgba(255,255,255,.045); --raise2:rgba(255,255,255,.09); --line:#26292c;
+  --text:#b4bbc0; --head:#f3f5f6; --muted:#7c858b; --focus:#9fd6dc;
+  --c1:#2fa267; --c2:#52b371; --c3:#86c076; --c4:#dcbc3f; --c5:#e3922d; --c6:#dd6a3c; --c7:#cf4a3e;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#2b3a44;color:var(--head)}
+a{color:var(--head);text-decoration-color:#555c61;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--head)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.glow{transition:none}}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2}
+p{margin:0 0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(96,136,176,.17),transparent 72%)}
+.glow.on{opacity:1}
+.layout{position:relative;z-index:1}
+.layout>*{min-width:0}
+.layout{max-width:1320px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:88px}
+.side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+.side h1{font-size:44px;letter-spacing:-.02em}
+.side h1 a{text-decoration:none;color:inherit}
+.side .role{color:var(--head);font-size:18px;margin:12px 0 14px;font-weight:500}
+.side .blurb{color:var(--muted);max-width:30ch;margin:0}
+.nav{list-style:none;padding:0;margin:56px 0 0}
+.side.bare .nav{margin-top:0}
+.nav a{display:flex;align-items:center;gap:16px;padding:8px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.nav a .ln{display:block;width:32px;height:1px;background:var(--muted);transition:width .25s,background .25s}
+.nav a:hover,.nav a.on{color:var(--head)}
+.nav a:hover .ln,.nav a.on .ln{width:64px;background:var(--head)}
+.side .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.side .foot a{color:var(--text)}
+.lang{background:none;border:1px solid var(--line);color:var(--head);border-radius:999px;padding:4px 12px;font:600 13px var(--sans);cursor:pointer}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}
+  .side{position:static;height:auto;padding:56px 0 8px}
+  .nav{display:none}
+  .side .foot{margin-top:24px}
+}
+.main{padding:88px 0 96px;max-width:800px}
+section{margin-bottom:104px;scroll-margin-top:40px}
+.sec-h{font-size:14px;font-weight:700;color:var(--head);margin-bottom:24px}
+.cap{font-size:14px;color:var(--muted);margin:10px 2px 26px}
+.fig{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:26px}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.scale span{height:10px;border-radius:3px}
+.scale-n{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.btn{display:inline-block;background:transparent;cursor:pointer;font-family:var(--sans);line-height:1.4;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--head)}
+.btn.primary{background:var(--head);color:#000;border-color:var(--head)}
+.btn:hover{border-color:var(--head)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+
+.essay h2{font-size:34px;letter-spacing:-.01em;margin-bottom:10px;line-height:1.2}
+.essay .kicker{font-size:14px;color:var(--muted);margin-bottom:26px}
+.essay h3{font-size:22px;margin:64px 0 14px;scroll-margin-top:40px}
+.essay h4{font-size:16px;color:var(--head);margin:30px 0 8px}
+.essay p,.essay li{max-width:64ch}
+.essay ul{padding-left:20px}
+.essay li{margin-bottom:8px}
+.essay b{color:var(--head);font-weight:600}
+.back{font-size:14px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--head)}
+.note{border-left:2px solid var(--line);padding:2px 0 2px 16px;color:var(--muted);font-size:15px;margin:22px 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#000;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;color:var(--muted);font:600 13px var(--sans);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--raise2);color:var(--head)}
+.figrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.figrow .seg{margin-bottom:0}
+.ctl{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;font-size:14px;margin:10px 0}
+.ctl output{color:var(--head);font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:#e6eaec}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+.stats div{font-size:12px;color:var(--muted);line-height:1.4}
+.stats b{display:block;font-size:24px;color:var(--head);line-height:1.25;font-weight:700}
+.stats i{font-style:normal;font-size:12px;display:block;min-height:17px}
+.up{color:#5fc48a}.down{color:#eb6263}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.tbl th{font-weight:600;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{text-align:right;padding:8px 10px;border-bottom:1px solid #16181a}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td:first-child{color:var(--head)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .sum td{border-top:1px solid var(--line);font-weight:700;color:var(--head)}
+.tblwrap{overflow-x:auto}
+svg text{font-family:var(--sans)}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.tip{font-size:14px;color:var(--head);min-height:24px;margin-top:8px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
+.steps button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--muted);font:14px/1.5 var(--sans);cursor:pointer}
+.steps button:hover{background:var(--raise)}
+.steps button.done{color:var(--text)}
+.steps button.cur{background:var(--raise2);color:var(--head)}
+.steps button .k{font-weight:700}
+.steps button .d{font-variant-numeric:tabular-nums}
+.why{font-size:15px;color:var(--text);margin:16px 0 0;min-height:76px}
+.code{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.025)}
+.code .bar{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.code pre{margin:0;padding:16px;overflow:auto;max-height:460px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfd6da;tab-size:4}
+.code .c,.code .c1,.code .cm,.code .sd{color:#6f7a80;font-style:italic}
+.code .k,.code .kn,.code .kc,.code .ow,.code .kd{color:#9fd6dc}
+.code .s,.code .s1,.code .s2,.code .sa,.code .sb,.code .si{color:#d9c48f}
+.code .m,.code .mi,.code .mf{color:#e3a77a}
+.code .nf,.code .fm{color:#f3f5f6;font-weight:600}
+.code .nb,.code .bp{color:#b9c6f0}
+.shot{margin:22px 0 6px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.vid{margin:0 0 8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#02040b;aspect-ratio:1280/676}
+.vid video,.vid iframe{display:block;width:100%;height:100%;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.legend i.sq{width:10px;height:10px;border-radius:3px}
+.foot-note{font-size:13px;color:var(--muted);margin-top:64px}
+@media (max-width:640px){
+  .essay h2{font-size:28px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctl{grid-template-columns:96px 1fr 52px;gap:8px}
+  .fig{padding:18px 14px}
+  .tbl{font-size:12.5px}.tbl th,.tbl td{padding:7px 6px}
+}
+.eq{text-align:center;font-size:19px;color:var(--head);margin:18px 0 22px;font-family:"Times New Roman",Georgia,serif;max-width:none!important}
+.eq i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:1px solid var(--head);padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.fig + p{margin-top:24px}
+.tbl th{white-space:nowrap}
+
+.toy circle{transition:fill .6s ease,opacity .6s ease}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.models>div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px;background:var(--raise)}
+.models .eq{font-size:17px;margin:10px 0 0;text-align:left}
+.adv{font-size:44px;font-weight:700;line-height:1.1;color:var(--head)}
+.excols{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start;margin-top:10px}
+.pass{display:grid;grid-template-columns:1fr 64px;gap:6px 12px;font-size:14px;align-items:center}
+.pass .pb{grid-column:1/3;height:6px;border-radius:3px;background:#1c1f21;overflow:hidden;margin-bottom:6px}
+.pass .pb i{display:block;height:100%;background:#d9e0e4;transition:width .4s}
+.pass b{text-align:right;color:var(--head)}
+@media (max-width:760px){.models,.excols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="side bare">
+    <nav><ul class="nav">
+      <li><a href="../index.html#projects"><span class="ln"></span><span data-i18n="nav_home"></span></a></li>
+      <li><a href="#s1"><span class="ln"></span><span data-i18n="nav_s1"></span></a></li>
+      <li><a href="#s2"><span class="ln"></span><span data-i18n="nav_s2"></span></a></li>
+      <li><a href="#s3"><span class="ln"></span><span data-i18n="nav_s3"></span></a></li>
+      <li><a href="#s4"><span class="ln"></span><span data-i18n="nav_s4"></span></a></li>
+      <li><a href="#s5"><span class="ln"></span><span data-i18n="nav_s5"></span></a></li>
+      <li><a href="#s6"><span class="ln"></span><span data-i18n="nav_s6"></span></a></li>
+    </ul></nav>
+    <div class="foot">
+      <a href="mailto:Aidenzzz2024@outlook.com" data-i18n="email"></a>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </header>
+
+  <main class="main essay">
+    <a class="back" href="../index.html#projects" data-i18n="back"></a>
+    <h2 data-i18n="title"></h2>
+    <div class="kicker" data-i18n="kicker"></div>
+    <section id="s1" style="margin:0">
+      <p data-i18n="intro1"></p>
+      <p data-i18n="intro2"></p>
+      <p class="note" data-i18n="note_sim"></p>
+    </section>
+
+    <h3 id="s2" data-i18n="s2_h"></h3>
+    <p data-i18n="s2_p1"></p>
+    <p data-i18n="s2_p2"></p>
+    <div class="fig">
+      <div class="figrow">
+        <button class="btn primary" id="toybtn" type="button" data-i18n="toy_btn"></button>
+        <div class="seg" id="toyk" role="group" aria-label="kappa"></div>
+      </div>
+      <svg class="chart toy" id="toy" viewBox="0 0 640 210" role="img"></svg>
+      <div class="legend" id="toylg"></div>
+      <div class="tip" id="toytxt" aria-live="polite"></div>
+    </div>
+    <p data-i18n="s2_p3" id="chk"></p>
+
+    <h3 id="s3" data-i18n="s3_h"></h3>
+    <p data-i18n="s3_p1"></p>
+    <div class="models">
+      <div><span data-i18n="s3_base"></span><p class="eq"><i>w</i><sub><i>i</i>,<i>t</i></sub> = <i>x</i><sub><i>i</i>,<i>t</i></sub><sup>⊤</sup> λ</p></div>
+      <div><span data-i18n="s3_attn"></span><p class="eq"><i>w</i><sub><i>t</i></sub> = <i>A</i><sub><i>t</i></sub> <i>X</i><sub><i>t</i></sub> λ / <i>N</i>, &nbsp; <i>A</i><sub><i>t</i></sub> = <i>X</i><sub><i>t</i></sub> <i>W</i> <i>X</i><sub><i>t</i></sub><sup>⊤</sup> / <i>N</i></p></div>
+    </div>
+    <p class="eq"><i>w</i><sub><i>i</i>,<i>t</i></sub> = Σ<sub><i>a</i>,<i>b</i>,<i>c</i></sub> θ<sub><i>abc</i></sub> <i>x</i><sub><i>i</i>,<i>a</i>,<i>t</i></sub> <i>M</i><sub><i>bc</i>,<i>t</i></sub>, &nbsp;&nbsp; <i>M</i><sub><i>t</i></sub> = <i>X</i><sub><i>t</i></sub><sup>⊤</sup><i>X</i><sub><i>t</i></sub> / <i>N</i></p>
+    <p data-i18n="s3_p2"></p>
+    <p data-i18n="s3_p3"></p>
+    <h4 data-i18n="set_h"></h4>
+    <p data-i18n="set_p"></p>
+    <p class="eq"><i>r</i><sub><i>i</i>,<i>t</i>+1</sub> = 2(<i>a</i><sub>V</sub><i>V</i><sub><i>i</i>,<i>t</i></sub> + <i>a</i><sub>Q</sub><i>Q</i><sub><i>i</i>,<i>t</i></sub> + <i>a</i><sub>N</sub><i>N</i><sub><i>i</i>,<i>t</i></sub>) + κ<i>s</i>·<i>g</i><sub><i>k</i>(<i>i</i>),<i>t</i></sub>·1[<i>i</i> <span class="eq-follow">是跟随股</span>] + β<sub><i>i</i></sub><i>m</i><sub><i>t</i>+1</sub> + ε<sub><i>i</i>,<i>t</i>+1</sub></p>
+    <div class="fig tblwrap"><table class="tbl" id="settbl"></table></div>
+
+    <h3 id="s4" data-i18n="s4_h"></h3>
+    <p data-i18n="s4_p1"></p>
+    <div class="fig">
+      <svg class="chart" id="fig1" viewBox="0 0 640 260" role="img"></svg>
+    </div>
+    <p class="cap" data-i18n="fig1_cap"></p>
+    <p data-i18n="s4_p2"></p>
+    <div class="fig">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px" data-i18n="ex_k"></div>
+      <div class="seg" id="exk" role="group"></div>
+      <div class="ctl"><label for="excost" data-i18n="ex_cost"></label><input type="range" id="excost" min="0" max="4" step="1" value="1"><output id="excostv"></output></div>
+      <div class="excols">
+        <div>
+          <div style="font-size:13px;color:var(--muted)" data-i18n="ex_adv"></div>
+          <div class="adv" id="exadv" aria-live="polite"></div>
+          <div style="font-size:13px;color:var(--muted)" id="exband"></div>
+          <div style="font-size:13px;color:var(--muted);margin-top:16px" data-i18n="ex_line"></div>
+          <svg class="chart" id="exline" viewBox="0 0 300 170" role="img"></svg>
+        </div>
+        <div>
+          <table class="tbl" id="ext3"></table>
+          <div style="font-size:13px;color:var(--muted);margin:18px 0 10px" data-i18n="kill_h"></div>
+          <div class="pass" id="expass"></div>
+        </div>
+      </div>
+    </div>
+    <p data-i18n="s4_p3"></p>
+    <p data-i18n="s4_p4"></p>
+
+    <h3 id="s5" data-i18n="s5_h"></h3>
+    <p data-i18n="s5_p1"></p>
+    <div class="fig">
+      <div class="seg" id="hmk" role="group"></div>
+      <svg class="chart" id="hm" viewBox="0 0 640 420" role="img"></svg>
+    </div>
+    <p class="cap" data-i18n="hm_cap"></p>
+
+    <h3 id="s6" data-i18n="s6_h"></h3>
+    <ul><li data-i18n="l1"></li><li data-i18n="l2"></li><li data-i18n="l3"></li><li data-i18n="l4"></li></ul>
+    <h4 data-i18n="s6_h2"></h4>
+    <div class="code"><div class="bar"><span data-i18n="code1"></span><span>Python</span></div><pre><span class="k">def</span><span class="w"> </span><span class="nf">managed_portfolios</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">R</span><span class="p">):</span>
+    <span class="c1"># Characteristic-managed portfolio returns for both models.</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">D_</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"tnd,tn-&gt;td"</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>                         <span class="c1"># baseline factors, (T, D)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"tna,tnb-&gt;tab"</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>                       <span class="c1"># cross-sectional co-moments, (T, D, D)</span>
+    <span class="n">F_attn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ta,tbc-&gt;tabc"</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">D_</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># attention factors, (T, D^3)</span>
+    <span class="k">return</span> <span class="n">F</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">F_attn</span>
+
+
+<span class="n">Z_GRID</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_msrr</span><span class="p">(</span><span class="n">F_train</span><span class="p">):</span>
+    <span class="c1"># Ridge maximum-Sharpe regression of 1 on factor returns (dual form; penalty by leave-one-out CV).</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">F_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">F_train</span> <span class="o">@</span> <span class="n">F_train</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">evals</span><span class="p">,</span> <span class="n">evecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+    <span class="n">ones</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">proj</span> <span class="o">=</span> <span class="n">evecs</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">ones</span>
+    <span class="n">best_loss</span><span class="p">,</span> <span class="n">best_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">Z_GRID</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">K</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">:</span>
+        <span class="n">shrink</span> <span class="o">=</span> <span class="n">evals</span> <span class="o">/</span> <span class="p">(</span><span class="n">evals</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">fitted</span> <span class="o">=</span> <span class="n">evecs</span> <span class="o">@</span> <span class="p">(</span><span class="n">shrink</span> <span class="o">*</span> <span class="n">proj</span><span class="p">)</span>
+        <span class="n">leverage</span> <span class="o">=</span> <span class="p">(</span><span class="n">evecs</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">shrink</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(((</span><span class="n">ones</span> <span class="o">-</span> <span class="n">fitted</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">leverage</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">loss</span> <span class="o">&lt;</span> <span class="n">best_loss</span><span class="p">:</span>
+            <span class="n">best_loss</span><span class="p">,</span> <span class="n">best_z</span> <span class="o">=</span> <span class="n">loss</span><span class="p">,</span> <span class="n">z</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">evecs</span> <span class="o">@</span> <span class="p">(</span><span class="n">proj</span> <span class="o">/</span> <span class="p">(</span><span class="n">evals</span> <span class="o">+</span> <span class="n">best_z</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">F_train</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">alpha</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_portfolio</span><span class="p">(</span><span class="n">raw</span><span class="p">):</span>
+    <span class="c1"># Dollar-neutral, 200% gross exposure.</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">raw</span> <span class="o">-</span> <span class="n">raw</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rolling_backtest</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">trade_speed</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+    <span class="c1"># One-month-ahead out-of-sample backtest of both models.</span>
+    <span class="c1"># trade_speed = 1 rebalances fully to the new target; 0.5 trades halfway each month.</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">D_</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">F</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">F_attn</span> <span class="o">=</span> <span class="n">managed_portfolios</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">prev</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="n">importance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
+        <span class="n">train</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">window</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+        <span class="n">lam</span> <span class="o">=</span> <span class="n">fit_msrr</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">train</span><span class="p">])</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="n">fit_msrr</span><span class="p">(</span><span class="n">F_attn</span><span class="p">[</span><span class="n">train</span><span class="p">])</span>
+        <span class="n">importance</span> <span class="o">+=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">F_attn</span><span class="p">[</span><span class="n">train</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">)</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"Baseline"</span><span class="p">:</span> <span class="n">to_portfolio</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">@</span> <span class="n">lam</span><span class="p">),</span>
+            <span class="s2">"Attention"</span><span class="p">:</span> <span class="n">to_portfolio</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"abc,bc-&gt;a"</span><span class="p">,</span> <span class="n">theta</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">,</span> <span class="n">D_</span><span class="p">),</span> <span class="n">M</span><span class="p">[</span><span class="n">t</span><span class="p">])),</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">model</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">prev</span> <span class="ow">and</span> <span class="n">trade_speed</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">w</span> <span class="o">=</span> <span class="n">to_portfolio</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">trade_speed</span><span class="p">)</span> <span class="o">*</span> <span class="n">prev</span><span class="p">[</span><span class="n">model</span><span class="p">]</span> <span class="o">+</span> <span class="n">trade_speed</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span>
+            <span class="n">traded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">prev</span><span class="p">[</span><span class="n">model</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">if</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">prev</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">prev</span><span class="p">[</span><span class="n">model</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span> <span class="s2">"gross_ret"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">R</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span> <span class="s2">"traded"</span><span class="p">:</span> <span class="n">traded</span><span class="p">})</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"traded"</span><span class="p">])</span>     <span class="c1"># drop the first month (initial build-up)</span>
+    <span class="k">return</span> <span class="n">results</span><span class="p">,</span> <span class="n">importance</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="n">window</span><span class="p">)</span></pre></div>
+    <p data-i18n="code_note"></p>
+    <div class="acts"><a class="btn" href="files/cross_asset_attention_simulation.ipynb" download data-i18n="dl"></a></div>
+    <p class="foot-note" data-i18n="foot"></p>
+  </main>
+</div>
+<script>
+const T = {"zh": {"doc_title": "跨资产注意力 · 张云旭", "nav_s1": "问题", "nav_s2": "模拟市场", "nav_s3": "两个模型", "nav_s4": "结果", "nav_s5": "模型看哪里", "nav_s6": "局限与代码", "title": "跨资产注意力：让一只股票“看见”它的同伴", "kicker": "AI 驱动的投资与风险管理（悉尼科技大学）· 个人方案 · Python 模拟实验", "intro1": "这是悉尼科技大学「AI 驱动的投资与风险管理」课程的个人作业：设计一个能真正落地的金融 AI 应用，并说明用户、决策、数据、基准和创新点。方案以一家养老金基金为假设用户：在它现有的线性选股组合模型上，加入近年 AI 资产定价研究中的跨资产注意力机制（Kelly、Kuznetsov、Malamud 和 Xu，2025），让每只股票的权重也参考与它相关联的股票。", "intro2": "方案需要的个股数据（CRSP、Compustat）要商业授权，学校也没有 WRDS。因此项目用一个模拟实验回答一个更窄的问题：<b>如果信息确实会在关联股票之间传导，注意力模型能不能抓住它？如果信息并不存在，方案里的验证流程能不能发现？</b>", "note_sim": "以下所有结果都来自模拟数据。它能说明机制和验证逻辑是否成立，不能说明这个策略在真实市场里赚钱。", "s2_h": "一个会“传话”的模拟市场", "s2_p1": "模拟市场有 500 只股票、300 个月。股票分属 4 个隐藏的群组（可以想成共享技术或共享分析师覆盖）。模型看不到群组身份，只能看到 4 个带噪声的“关联度”特征。", "s2_p2": "每个月，每个群组收到一条新闻。群组里 20% 的领头股当月就在自己的“新闻”特征里反映出来；其余 80% 的跟随股自己的特征里看不到任何信号，价格要到下个月才跟上。这对应研究里记录的信息扩散迟缓现象。", "toy_btn": "发布本月新闻", "toy_k": "传导强度 κ", "toy_leader": "领头股", "toy_follower": "跟随股", "toy_t0": "点按钮发布一组新闻。", "toy_t1": "本月：领头股立刻反映新闻（绿色利好，红色利空），跟随股还没动。", "toy_t2": "下个月：跟随股的价格按 κ 的强度跟上。κ = 0 时它们完全不动，这是实验里的对照组。", "s2_p3": "先检查一下模拟是否符合设计：对于跟随股，它自己的“新闻”特征和下月收益的相关系数是 {own}，而同群组领头股的平均新闻是 {peer}。可预测的信息确实只在同伴身上。", "s3_h": "两个模型，只差一处", "s3_p1": "两个模型都用当月的特征算出下月的组合权重，用同一个目标函数估计。唯一的区别是：一只股票的权重能不能取决于<b>其他股票</b>。", "s3_base": "<b>基线模型</b>（现有做法，Brandt、Santa-Clara 和 Valkanov，2009）：权重只取决于股票自己的 7 个特征，共 7 个系数。", "s3_attn": "<b>注意力模型</b>：先用注意力矩阵把每只股票的特征和与它相似的股票混合，再算权重。注意力矩阵的第 (i, j) 项衡量股票 i 和 j 有多相似。系数增加到 7³ = 343 个。", "s3_p2": "换个写法更容易看出它怎么读取同伴：M 是特征之间的横截面共同变动。例如当和群组 1 关联紧密的股票本月都有好消息时，“关联 1 × 新闻”这一项就大；一只“关联 1”得分高的跟随股，即使自己的新闻毫无信息，也会得到更高权重。", "s3_p3": "估计方法：滚动 60 个月窗口、岭回归形式的最大夏普估计（惩罚系数用留一交叉验证选），组合为美元中性、总敞口 200%，每月向前做一次样本外预测，交易成本按单边计。", "s4_h": "结果：有信息就抓住，没有就不硬找", "s4_p1": "先看一个代表性市场（κ = 0.75，单边成本 5 个基点）的样本外累计收益。两条线都按事后波动率缩放到 10%，所以斜率之差就是风险调整后收益之差。", "lg_base": "基线", "lg_attn": "注意力", "fig1_cap": "扣除 5 个基点成本后，注意力模型的净夏普比率为 1.75，基线为 0.99；注意力相对基线的年化净 alpha 为 2.59%（Newey-West t = 6.59）。但一个市场只是一次抽样。", "s4_p2": "下面把同一套回测在 50 个独立市场上重复：5 种传导强度 × 每种 10 个市场。κ = 0 是对照组，跨股票之间没有任何信息可学，注意力模型不应该赢；如果赢了，说明它在拟合噪声。", "ex_k": "传导强度 κ", "ex_cost": "单边交易成本", "ex_adv": "注意力减基线的净夏普比率", "ex_band": "10 个市场中 10% 到 90% 分位：{lo} 到 {hi}", "ex_line": "随成本变化（中位数和 10%–90% 区间）", "th_metric": "10 个市场平均", "th_base": "基线", "th_attn": "注意力", "r_gross": "毛夏普比率", "r_net": "净夏普比率（5 个基点）", "r_turn": "月换手率（占总敞口）", "kill_h": "方案里的三条上线标准（5 个基点）", "k1": "净 alpha 的 Newey-West t ≥ 2", "k2": "净夏普比率至少高 0.2", "k3": "换手率不超过基线的 1.2 倍", "k_all": "三条全过", "k_unit": "的市场通过", "s4_p3": "对照组里注意力模型略低于基线，这是携带 343 个系数却无物可学的代价；交叉验证的收缩把它拉回基线附近，没有让它去拟合噪声。传导弱时（κ ≤ 0.5），毛收益上的优势基本被更高的换手吃掉；传导强时，优势大而稳定。", "s4_p4": "三条标准里，alpha 和夏普两条按预期工作：对照组里没有一个市场通过，强传导时稳定通过。<b>换手率那条才是卡住的</b>：注意力信号反应更快，即使扣完成本明显更好，也超过 1.2 倍的上限。这给方案带来两个修改：直接比较扣成本后的表现，比硬性的换手上限更合理；训练目标里的换手惩罚不是可选项。", "s5_h": "模型到底在看哪里", "s5_p1": "只比基线赚得多还不够，方案的治理部分要求风控团队能看到模型在依据什么。每个格子表示模型有多少权重是通过“特征 b × 特征 c”这条路径起作用的。对角线相当于普通的自身特征效应；非对角线才是真正的跨资产路径。", "hm_0": "对照组（κ = 0）", "hm_1": "强传导（κ = 1）", "hm_y": "定义同伴的特征", "hm_x": "使用的同伴信息", "hm_cap": "强传导时，权重明显转移到“新闻 × 关联”那一行和那一列：模型学会了用关联股票的新闻来判断一只股票，这正是模拟里设定的经济路径。对照组里没有这种集中。每月出一张这样的图，就是方案中给风控团队的“注意力报告”。", "s6_h": "局限", "l1": "<b>模拟数据。</b>市场本身就是按存在传导来设计的。实验能说明方法可以找到这样的效应、也不会凭空捏造，不能说明这个效应在真实市场里有多大。", "l2": "<b>只测了线性注意力。</b>方案第二阶段的深度 Transformer 没有在这里检验。", "l3": "<b>交易摩擦简化。</b>成本是固定的单边费率，没有冲击成本和容量限制，也忽略了两次调仓之间的权重漂移。", "l4": "<b>没有时点问题。</b>真实的特征会延迟发布、事后修订，模拟数据没有这层前视偏差。", "s6_h2": "代码", "code1": "两个模型的估计与样本外回测（节选）", "dl": "下载完整 notebook（.ipynb）", "code_note": "notebook 只依赖 numpy、pandas 和 matplotlib，所有随机数都固定了种子，在笔记本电脑上完整运行约 30 秒，结果可以逐位复现。", "foot": "所有结果为模拟数据。参考文献：Kelly, Kuznetsov, Malamud and Xu (2025), Artificial Intelligence Asset Pricing Models；Brandt, Santa-Clara and Valkanov (2009)。", "set_h": "实验设置", "set_p": "每个月的收益由三部分组成：股票自身特征带来的小幅超额收益、市场因子，以及只作用在跟随股上的同伴新闻。κ 控制传导强度，κ = 0 就是没有任何跨资产信息的对照组。", "set_rows": "股票数量|500;月份数|300;隐藏群组|4 个，每组 20% 是领头股;特征|价值、质量、新闻，以及 4 个带噪声的关联度（每月横截面排名标准化到 [−0.5, 0.5]）;同伴新闻效应 s|每单位群组新闻每月 1%，再乘以 κ;特质波动率|每月 6%;市场因子|月均 0.5%，波动 4.5%，β 离散度 0.3;估计窗口|滚动 60 个月，样本外共 240 个月;岭惩罚|10⁻⁸ 到 10² 共 11 档，留一交叉验证;重复|5 种 κ × 每种 10 个独立市场（不同随机种子）", "th_param": "参数", "th_val": "取值", "email": "邮箱", "nav_home": "首页", "back": "返回首页"}, "en": {"doc_title": "Cross-asset attention · Yunxu (Aiden) Zhang", "nav_s1": "The question", "nav_s2": "Simulated market", "nav_s3": "Two models", "nav_s4": "Results", "nav_s5": "Where it looks", "nav_s6": "Limits and code", "title": "Cross-asset attention: letting a stock see its peers", "kicker": "AI-powered Investment and Risk Management, UTS · individual proposal · Python simulation", "intro1": "An individual assignment for AI-powered Investment and Risk Management at UTS: design a financial AI application that could actually be deployed, defining its user, decision, data, baseline and innovation. The proposal takes a pension fund as the hypothetical user and adds a cross-asset attention mechanism from recent AI asset-pricing research (Kelly, Kuznetsov, Malamud and Xu, 2025) to its existing linear stock-selection model, so each stock's weight also depends on the stocks it is linked to.", "intro2": "The stock-level data the proposal needs (CRSP, Compustat) require a commercial licence, and the university has no WRDS access. So the project uses a simulation to answer a narrower question: <b>if information really does flow between linked stocks, can the attention model pick it up? And if there is nothing to find, does the proposal's validation process notice?</b>", "note_sim": "Every result below comes from simulated data. It shows whether the mechanism and the validation logic work, not whether the strategy would make money in real markets.", "s2_h": "A simulated market where news travels", "s2_p1": "The simulated market has 500 stocks over 300 months. The stocks belong to 4 hidden clusters (think shared technology or shared analyst coverage). The models never see cluster membership, only four noisy linkage characteristics.", "s2_p2": "Each month every cluster gets a piece of news. The 20% of stocks that are cluster leaders show it straight away in their own News characteristic. The other 80%, the followers, show nothing in their own characteristics, and their prices only catch up the following month. This mirrors the slow information diffusion documented in the literature.", "toy_btn": "Release this month's news", "toy_k": "Spillover strength κ", "toy_leader": "Leader", "toy_follower": "Follower", "toy_t0": "Press the button to release news.", "toy_t1": "This month: leaders reflect the news at once (green good, red bad); followers have not moved yet.", "toy_t2": "Next month: followers' prices catch up, in proportion to κ. With κ = 0 they do not move at all, which is the experiment's control.", "s2_p3": "A sanity check on the design: for followers, the correlation between their own News and next month's return is {own}, while the average News of the leaders in their cluster gives {peer}. The predictive information really does sit in the peers.", "s3_h": "Two models that differ in one place", "s3_p1": "Both models turn this month's characteristics into next month's portfolio weights and are estimated with the same objective. The only difference is whether a stock's weight may depend on <b>other stocks</b>.", "s3_base": "<b>Baseline</b> (the incumbent approach, Brandt, Santa-Clara and Valkanov, 2009): weights depend only on the stock's own 7 characteristics, with 7 coefficients.", "s3_attn": "<b>Attention model</b>: each stock's characteristics are first mixed with those of similar stocks through an attention matrix, whose (i, j) entry measures how alike stocks i and j are. That takes the model to 7³ = 343 coefficients.", "s3_p2": "Written another way, it shows how the model reads its peers. M is the cross-sectional co-movement between characteristics. When stocks strongly linked to cluster 1 have good news this month, the Link 1 × News term is large, so a follower with a high Link 1 score gets a higher weight even though its own News is uninformative.", "s3_p3": "Estimation: rolling 60-month windows, a ridge maximum-Sharpe regression with the penalty chosen by leave-one-out cross-validation, dollar-neutral portfolios at 200% gross exposure, one-month-ahead out-of-sample forecasts, and one-way trading costs.", "s4_h": "Results: it finds the signal when it is there, and does not invent one", "s4_p1": "First, out-of-sample cumulative returns in one representative market (κ = 0.75, 5 bps one-way costs). Both series are scaled after the fact to 10% volatility, so the gap in slope is a gap in risk-adjusted return.", "lg_base": "Baseline", "lg_attn": "Attention", "fig1_cap": "Net of 5 bps costs, the attention model's Sharpe ratio is 1.75 against 0.99 for the baseline, with a net alpha over the baseline of 2.59% a year (Newey-West t = 6.59). One market is still only one draw.", "s4_p2": "Next, the same backtest is repeated on 50 independent markets: 5 spillover strengths × 10 markets each. κ = 0 is the control. There is nothing to learn across stocks, so the attention model should not win; if it did, it would be fitting noise.", "ex_k": "Spillover strength κ", "ex_cost": "One-way trading cost", "ex_adv": "Net Sharpe ratio, attention minus baseline", "ex_band": "10th to 90th percentile across 10 markets: {lo} to {hi}", "ex_line": "Against cost (median and 10th–90th percentile)", "th_metric": "Average of 10 markets", "th_base": "Baseline", "th_attn": "Attention", "r_gross": "Gross Sharpe ratio", "r_net": "Net Sharpe ratio (5 bps)", "r_turn": "Monthly turnover (% of gross)", "kill_h": "The proposal's three go/no-go criteria (5 bps)", "k1": "Net alpha Newey-West t ≥ 2", "k2": "Net Sharpe ratio at least 0.2 higher", "k3": "Turnover no more than 1.2× baseline", "k_all": "All three", "k_unit": "of markets pass", "s4_p3": "In the control the attention model sits slightly below the baseline: the price of carrying 343 coefficients when there is nothing to find. Cross-validated shrinkage pulls it back towards the baseline instead of letting it fit noise. With weak spillover (κ ≤ 0.5) any gross advantage is mostly eaten by higher turnover; with strong spillover the advantage is large and consistent.", "s4_p4": "Of the three criteria, alpha and Sharpe behave as intended: no control market passes them and always pass when spillover is strong. <b>Turnover is the one that binds.</b> The attention signal is faster, so it breaks the 1.2× cap even when it is clearly better after costs. That changed the proposal in two ways: judge performance net of costs directly rather than through a hard turnover cap, and keep the turnover penalty inside the training objective.", "s5_h": "Where the model is looking", "s5_p1": "Beating the baseline is not enough; the proposal's governance section requires the risk team to see what the model relies on. Each cell shows how much of the model's weight works through the pathway characteristic b × characteristic c. Diagonal cells act like ordinary own-stock effects; off-diagonal cells are the genuine cross-asset pathways.", "hm_0": "Control (κ = 0)", "hm_1": "Strong spillover (κ = 1)", "hm_y": "Characteristic defining peers", "hm_x": "Peer information used", "hm_cap": "With strong spillover, weight moves into the News × Link row and column: the model has learned to judge a stock by the news of the stocks it is linked to, which is the economic pathway built into the market. The control shows no such concentration. A chart like this each month is the attention report the proposal gives the risk team.", "s6_h": "Limitations", "l1": "<b>Simulated data.</b> The market was designed to contain spillover. The experiment shows the method can find such an effect and will not fabricate one; it cannot show how large the effect is in real markets.", "l2": "<b>Linear attention only.</b> The proposal's phase-two deep Transformer is not tested here.", "l3": "<b>Simplified frictions.</b> Costs are a fixed one-way rate, with no market impact or capacity limit, and weight drift between rebalances is ignored.", "l4": "<b>No point-in-time issues.</b> Real characteristics are published with lags and revised later; simulated ones are not, so that source of look-ahead bias is absent.", "s6_h2": "Code", "code1": "Estimating both models and the out-of-sample backtest (excerpt)", "dl": "Download the full notebook (.ipynb)", "code_note": "The notebook needs only numpy, pandas and matplotlib. All randomness is seeded; a full run takes about 30 seconds on a laptop and reproduces every number exactly.", "foot": "All results use simulated data. References: Kelly, Kuznetsov, Malamud and Xu (2025), Artificial Intelligence Asset Pricing Models; Brandt, Santa-Clara and Valkanov (2009).", "set_h": "Experimental set-up", "set_p": "Each month's return has three parts: a small premium from the stock's own characteristics, a market factor, and peer news that reaches followers only. κ sets the strength of the spillover; κ = 0 is the control with no cross-asset information at all.", "set_rows": "Stocks|500;Months|300;Hidden clusters|4, with 20% leaders in each;Characteristics|Value, Quality, News and 4 noisy Link scores (ranked each month to [−0.5, 0.5]);Peer news effect s|1% a month per unit of cluster news, times κ;Idiosyncratic volatility|6% a month;Market factor|0.5% mean, 4.5% volatility, beta dispersion 0.3;Estimation window|Rolling 60 months, 240 out-of-sample months;Ridge penalty|11 values from 10⁻⁸ to 10², leave-one-out CV;Repetitions|5 values of κ × 10 independent markets (different seeds)", "th_param": "Parameter", "th_val": "Value", "email": "Email", "nav_home": "Home", "back": "Back to home"}}, AT = {"fig1": {"Baseline": [1.67, 10.04, 13.51, 17.04, 19.08, 26.83, 30.15, 29.15, 30.31, 29.13, 30.73, 29.43, 29.94, 33.65, 35.67, 37.86, 39.22, 36.35, 39.08, 39.1, 45.24, 47.87, 47.23, 43.01, 44.68, 47.02, 48.04, 42.96, 45.13, 47.53, 49.4, 50.59, 55.02, 55.5, 58.72, 64.98, 68.85, 75.44, 73.87, 71.3, 68.75, 71.44, 75.7, 70.66, 72.48, 69.54, 71.86, 74.36, 73.34, 76.64, 80.15, 83.2, 82.94, 85.78, 85.62, 87.87, 87.07, 87.56, 83.5, 88.52, 91.05, 89.64, 93.31, 92.84, 96.09, 97.17, 95.98, 95.77, 99.84, 101.4, 106.18, 107.77, 106.61, 111.24, 108.77, 107.58, 104.91, 105.6, 103.8, 102.7, 103.89, 106.71, 103.68, 102.38, 102.5, 102.5, 102.43, 106.94, 107.96, 110.51, 118.15, 120.62, 120.38, 120.87, 119.77, 123.51, 126.04, 126.57, 126.8, 127.36, 133.87, 132.84, 131.53, 129.31, 130.91, 130.69, 127.93, 129.69, 128.52, 129.56, 130.37, 130.78, 134.57, 137.25, 142.35, 142.83, 150.76, 151.64, 152.06, 153.48, 154.63, 147.91, 148.6, 150.33, 148.36, 147.17, 144.68, 143.96, 139.2, 138.83, 138.78, 139.34, 144.72, 145.63, 142.92, 142.41, 144.75, 149.6, 151.59, 154.33, 151.92, 152.43, 152.18, 149.75, 149.45, 151.69, 151.88, 150.3, 150.67, 151.98, 149.56, 149.51, 146.96, 146.01, 141.59, 143.58, 147.49, 144.94, 147.65, 147.64, 144.68, 143.54, 150.53, 148.28, 143.19, 140.5, 146.23, 141.84, 145.2, 148.24, 146.08, 142.57, 141.19, 143.39, 143.74, 142.9, 150.39, 150.13, 146.38, 145.32, 145.09, 142.93, 139.57, 142.35, 139.85, 135.94, 133.46, 132.22, 140.67, 140.2, 142.72, 141.93, 139.99, 144.15, 143.66, 142.0, 142.33, 144.3, 146.33, 142.07, 142.57, 143.63, 146.51, 145.48, 150.23, 149.1, 153.45, 155.92, 156.06, 159.07, 165.35, 166.82, 167.33, 162.74, 164.89, 165.64, 166.4, 168.2, 170.22, 173.05, 179.58, 179.2, 176.26, 180.79, 182.8, 182.42, 178.83, 179.14, 181.32, 181.83, 178.22, 180.48, 182.13, 178.95, 178.88, 181.38, 183.68, 182.54, 186.53], "Attention": [2.27, 8.19, 12.78, 18.02, 20.01, 24.8, 29.25, 32.87, 35.44, 36.51, 38.93, 39.26, 42.47, 46.44, 48.29, 49.54, 49.73, 48.62, 51.25, 54.89, 56.97, 58.19, 59.24, 54.53, 56.03, 58.57, 58.79, 53.68, 55.73, 60.3, 64.8, 67.53, 73.1, 73.48, 77.37, 84.4, 88.46, 98.25, 98.07, 94.81, 92.81, 94.54, 100.4, 98.75, 100.47, 99.55, 99.99, 101.44, 103.9, 108.49, 114.04, 116.15, 115.36, 119.03, 124.72, 121.63, 121.5, 121.1, 115.58, 120.5, 124.32, 123.93, 127.4, 126.74, 129.58, 131.43, 129.47, 128.92, 132.95, 134.55, 139.17, 140.74, 140.43, 145.85, 143.46, 143.04, 141.09, 141.99, 141.72, 141.46, 140.33, 143.25, 139.73, 139.58, 139.47, 139.11, 139.98, 142.21, 143.67, 147.34, 151.63, 154.64, 154.86, 153.98, 155.42, 159.43, 164.95, 166.99, 166.55, 165.08, 172.96, 172.35, 173.16, 175.26, 178.45, 177.19, 175.17, 177.38, 176.8, 180.01, 186.07, 189.43, 196.47, 198.24, 199.35, 197.7, 206.63, 208.38, 207.96, 213.22, 216.0, 211.13, 215.37, 216.47, 218.59, 219.37, 217.39, 219.19, 217.86, 221.56, 221.93, 222.57, 227.32, 227.3, 229.7, 227.41, 226.81, 232.95, 233.79, 236.77, 238.98, 239.72, 239.16, 237.9, 236.73, 234.81, 235.57, 234.64, 235.0, 235.99, 237.27, 237.64, 236.73, 235.78, 233.81, 235.37, 238.14, 237.85, 239.38, 236.99, 234.32, 234.12, 242.95, 244.6, 245.38, 244.82, 251.19, 249.5, 254.29, 256.82, 258.18, 251.1, 257.61, 257.09, 256.91, 257.28, 261.4, 265.55, 261.35, 262.31, 263.61, 262.74, 255.55, 258.59, 259.67, 256.89, 255.1, 255.26, 262.94, 264.81, 269.28, 271.41, 270.06, 273.33, 276.1, 276.87, 279.01, 282.63, 286.76, 290.69, 292.11, 292.16, 292.85, 287.88, 292.35, 292.96, 294.81, 297.74, 297.49, 300.9, 304.05, 306.92, 304.31, 307.76, 312.46, 313.88, 315.34, 317.85, 315.07, 316.88, 319.06, 320.47, 320.14, 327.84, 327.77, 327.68, 327.4, 328.44, 328.97, 330.82, 325.86, 328.78, 331.74, 328.96, 326.91, 331.57, 334.92, 337.04, 335.83]}, "fig1_months": [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300], "table2": {"Baseline": {"Gross Sharpe": 1.25, "Net Sharpe (5 bps)": 0.99, "Ann. net return (%)": 2.39, "Ann. volatility (%)": 2.42, "Max drawdown (%)": -4.85, "Monthly turnover (% of gross)": 53.05}, "Attention": {"Gross Sharpe": 2.2, "Net Sharpe (5 bps)": 1.75, "Ann. net return (%)": 4.33, "Ann. volatility (%)": 2.48, "Max drawdown (%)": -2.47, "Monthly turnover (% of gross)": 93.24}}, "alpha": [2.59, 6.59], "table3": {"0.0": {"Baseline gross": 1.31, "Attention gross": 1.25, "Baseline net": 0.99, "Attention net": 0.92, "Baseline turnover": 60.03, "Attention turnover": 63.56}, "0.25": {"Baseline gross": 1.24, "Attention gross": 1.21, "Baseline net": 0.95, "Attention net": 0.87, "Baseline turnover": 55.33, "Attention turnover": 64.27}, "0.5": {"Baseline gross": 1.18, "Attention gross": 1.55, "Baseline net": 0.91, "Attention net": 1.15, "Baseline turnover": 51.51, "Attention turnover": 78.72}, "0.75": {"Baseline gross": 1.11, "Attention gross": 2.24, "Baseline net": 0.87, "Attention net": 1.81, "Baseline turnover": 48.92, "Attention turnover": 90.06}, "1.0": {"Baseline gross": 1.05, "Attention gross": 2.79, "Baseline net": 0.83, "Attention net": 2.37, "Baseline turnover": 47.9, "Attention turnover": 94.12}}, "fig2": {"0.0|0.1": {"Baseline net": 0.82, "Attention net": 0.671}, "0.0|0.5": {"Baseline net": 0.984, "Attention net": 0.934}, "0.0|0.9": {"Baseline net": 1.241, "Attention net": 1.153}, "0.25|0.1": {"Baseline net": 0.741, "Attention net": 0.592}, "0.25|0.5": {"Baseline net": 0.958, "Attention net": 0.904}, "0.25|0.9": {"Baseline net": 1.21, "Attention net": 1.153}, "0.5|0.1": {"Baseline net": 0.679, "Attention net": 0.832}, "0.5|0.5": {"Baseline net": 0.934, "Attention net": 1.017}, "0.5|0.9": {"Baseline net": 1.199, "Attention net": 1.556}, "0.75|0.1": {"Baseline net": 0.609, "Attention net": 1.387}, "0.75|0.5": {"Baseline net": 0.91, "Attention net": 1.825}, "0.75|0.9": {"Baseline net": 1.146, "Attention net": 2.043}, "1.0|0.1": {"Baseline net": 0.56, "Attention net": 2.051}, "1.0|0.5": {"Baseline net": 0.879, "Attention net": 2.404}, "1.0|0.9": {"Baseline net": 1.086, "Attention net": 2.616}}, "fig3": {"0.0|0": [-0.043, -0.117, 0.037], "0.0|5": [-0.06, -0.142, 0.004], "0.0|10": [-0.077, -0.166, 0.002], "0.0|20": [-0.136, -0.209, 0.0], "0.0|30": [-0.183, -0.242, -0.012], "0.25|0": [-0.036, -0.113, 0.085], "0.25|5": [-0.091, -0.15, 0.003], "0.25|10": [-0.143, -0.246, -0.004], "0.25|20": [-0.233, -0.395, -0.038], "0.25|30": [-0.311, -0.494, -0.04], "0.5|0": [0.276, 0.117, 0.668], "0.5|5": [0.152, 0.027, 0.507], "0.5|10": [0.025, -0.067, 0.373], "0.5|20": [-0.218, -0.277, 0.073], "0.5|30": [-0.448, -0.631, -0.182], "0.75|0": [1.075, 0.846, 1.427], "0.75|5": [0.923, 0.662, 1.194], "0.75|10": [0.768, 0.488, 0.965], "0.75|20": [0.425, 0.121, 0.522], "0.75|30": [-0.055, -0.268, 0.255], "1.0|0": [1.675, 1.473, 2.044], "1.0|5": [1.467, 1.276, 1.851], "1.0|10": [1.301, 1.093, 1.626], "1.0|20": [0.965, 0.656, 1.149], "1.0|30": [0.578, 0.182, 0.706]}, "table4": [["0.5", "Full (1.0)", 0.65, 0.75, 51.51, 78.72], ["0.5", "Halfway (0.5)", 0.93, 1.0, 24.46, 36.68], ["1.0", "Full (1.0)", 0.6, 1.94, 47.9, 94.12], ["1.0", "Halfway (0.5)", 0.86, 1.65, 22.93, 43.91]], "fig4": {"0.0": [[8.3, 0.5, 1.0, 0.6, 0.6, 0.7, 0.6], [0.5, 8.3, 0.8, 0.4, 0.6, 0.5, 0.6], [1.0, 0.8, 8.3, 1.6, 1.6, 1.8, 1.5], [0.6, 0.4, 1.6, 8.3, 1.5, 1.4, 1.2], [0.6, 0.6, 1.6, 1.5, 8.3, 1.3, 1.1], [0.7, 0.5, 1.8, 1.4, 1.3, 8.3, 1.3], [0.6, 0.6, 1.5, 1.2, 1.1, 1.3, 8.3]], "1.0": [[3.5, 1.1, 1.4, 1.0, 1.0, 1.0, 1.0], [1.1, 3.5, 1.3, 0.7, 0.8, 1.0, 0.8], [1.4, 1.3, 3.5, 4.2, 3.8, 4.0, 3.8], [1.0, 0.7, 4.2, 3.5, 1.9, 1.9, 1.8], [1.0, 0.8, 3.8, 1.9, 3.5, 1.9, 1.6], [1.0, 1.0, 4.0, 1.9, 1.9, 3.5, 1.7], [1.0, 0.8, 3.8, 1.8, 1.6, 1.7, 3.5]]}, "table5": {"0.0": {"1. Alpha t >= 2": 0, "2. Sharpe gain >= 0.2": 0, "3. Turnover <= 1.2x": 100, "1 and 2": 0, "All three": 0}, "0.25": {"1. Alpha t >= 2": 0, "2. Sharpe gain >= 0.2": 0, "3. Turnover <= 1.2x": 80, "1 and 2": 0, "All three": 0}, "0.5": {"1. Alpha t >= 2": 60, "2. Sharpe gain >= 0.2": 40, "3. Turnover <= 1.2x": 0, "1 and 2": 40, "All three": 0}, "0.75": {"1. Alpha t >= 2": 100, "2. Sharpe gain >= 0.2": 100, "3. Turnover <= 1.2x": 0, "1 and 2": 100, "All three": 0}, "1.0": {"1. Alpha t >= 2": 100, "2. Sharpe gain >= 0.2": 100, "3. Turnover <= 1.2x": 0, "1 and 2": 100, "All three": 0}}, "table1": [0.001, 0.126]};
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+function render() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = T[lang][el.dataset.i18n]);
+  document.getElementById("lang").textContent = lang === "zh" ? "English" : "中文";
+  if (T[lang].doc_title) document.title = T[lang].doc_title;
+  renderPage();
+}
+function glow() {
+  // soft light that follows the mouse; desktop pointers only
+  const g = document.createElement("div");
+  g.className = "glow"; g.setAttribute("aria-hidden", "true");
+  document.body.prepend(g);
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = 0, x = 0, y = 0;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => { g.style.setProperty("--x", x + "px"); g.style.setProperty("--y", y + "px"); g.classList.add("on"); raf = 0; });
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => g.classList.remove("on"));
+}
+function boot() {
+  glow();
+  document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
+  const links = [...document.querySelectorAll(".nav a")].filter(a => a.getAttribute("href").startsWith("#"));
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section[id], main h3[id]").forEach(s => obs.observe(s));
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(renderPage, 150); });
+  render();
+}
+
+function boxW(el) { const w = el.getBoundingClientRect().width; return Math.round(Math.max(300, Math.min(760, w || 760))); }
+function niceTicks(lo, hi, n) {
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) out.push(+t.toFixed(10));
+  return out;
+}
+// horizontal bars from a baseline; rows: {label, v, color, note}
+function hbars(id, rows, o) {
+  const el = document.getElementById(id), W = boxW(el), L = o.labelW || 90, R = 70, rh = o.rowH || 30, top = o.refLabel ? 20 : 6, H = top + rows.length * rh + 6;
+  const x = v => L + (Math.max(o.min, Math.min(o.max, v)) - o.min) / (o.max - o.min) * (W - L - R);
+  const base = x(o.ref !== undefined ? o.ref : 0);
+  let s = "";
+  if (o.ref !== undefined) s += `<line x1="${base}" x2="${base}" y1="${top - 4}" y2="${H - 4}" stroke="#555c61" stroke-dasharray="${o.refLabel ? "3 3" : "0"}"/>` + (o.refLabel ? `<text x="${base}" y="11" text-anchor="middle" font-size="11" fill="#7c858b">${o.refLabel}</text>` : "");
+  rows.forEach((r, i) => {
+    const y = top + i * rh, x1 = x(r.v), a = Math.min(base, x1), w = Math.max(1.5, Math.abs(x1 - base)), neg = r.v < (o.ref || 0);
+    s += `<text x="0" y="${y + rh / 2 + 4}" font-size="13" fill="#b4bbc0">${r.label}</text>`;
+    s += `<rect x="${a}" y="${y + rh * 0.22}" width="${w}" height="${rh * 0.56}" rx="3" fill="${r.color}"/>`;
+    const inside = neg && a - L < 58, tx = neg && !inside ? a - 6 : neg ? base + 6 : a + w + 6;
+    s += `<text x="${tx}" y="${y + rh / 2 + 4}" text-anchor="${neg && !inside ? "end" : "start"}" font-size="12" font-weight="600" fill="#f3f5f6">${o.fmt(r.v)}${r.note ? ` <tspan fill="#7c858b" font-weight="400">${r.note}</tspan>` : ""}</text>`;
+  });
+  el.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  el.innerHTML = s + `<desc>${rows.map(r => r.label + " " + o.fmt(r.v)).join("; ")}</desc>`;
+}
+
+const CB = "#338ced", CA = "#e76624", GOOD = "#5fc48a", BAD = "#eb6263", IDLE = "#2a2f33";
+const KS = ["0.0", "0.25", "0.5", "0.75", "1.0"], COSTS = [0, 5, 10, 20, 30];
+let toyK = 2, toyNews = null, toyStage = 0, toyTimer = 0, exK = 3, hmK = 1;
+const sgn = (x, d = 2) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+function segBtns(id, items, cur, onPick) {
+  const box = document.getElementById(id);
+  box.innerHTML = items.map((t, i) => `<button type="button" aria-pressed="${i === cur}" data-i="${i}">${t}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => onPick(+b.dataset.i));
+}
+
+// --- toy market: 4 clusters, 2 leaders + 8 followers each
+function drawToy() {
+  const kv = [0, 0.5, 1];
+  segBtns("toyk", kv.map(k => "κ = " + k), toyK, i => { toyK = i; drawToy(); });
+  const svg = document.getElementById("toy"), W = boxW(svg), two = W < 560, cw = two ? W / 2 : W / 4, ch = 214;
+  svg.setAttribute("viewBox", `0 0 ${W} ${two ? ch * 2 : ch}`);
+  let s = "";
+  for (let c = 0; c < 4; c++) {
+    const ox = (two ? c % 2 : c) * cw, oy = two ? Math.floor(c / 2) * ch : 0, cx = ox + cw / 2, g = toyNews ? toyNews[c] : 0, col = g > 0 ? GOOD : BAD;
+    s += `<rect x="${cx - 66}" y="${oy + 8}" width="132" height="168" rx="12" fill="none" stroke="#1f2326"/>`;
+    s += `<text x="${cx}" y="${oy + 200}" text-anchor="middle" font-size="12" fill="#7c858b">${lang === "zh" ? "群组 " : "Cluster "}${c + 1}</text>`;
+    [-22, 22].forEach(dx => s += `<circle cx="${cx + dx}" cy="${oy + 42}" r="13" fill="${toyStage >= 1 ? col : IDLE}" stroke="#e6eaec" stroke-width="2"/>`);
+    for (let k = 0; k < 8; k++) {
+      const x = cx - 45 + (k % 4) * 30, y = oy + 98 + Math.floor(k / 4) * 40, on = toyStage >= 2 && kv[toyK] > 0;
+      s += `<circle cx="${x}" cy="${y}" r="10" fill="${on ? col : IDLE}" style="opacity:${on ? 0.35 + 0.65 * kv[toyK] : 1}"/>`;
+    }
+  }
+  svg.innerHTML = s;
+  document.getElementById("toylg").innerHTML = `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="${IDLE}" stroke="#e6eaec" stroke-width="2"/></svg>${T[lang].toy_leader}</span><span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="${IDLE}"/></svg>${T[lang].toy_follower}</span>`;
+  document.getElementById("toytxt").textContent = T[lang]["toy_t" + toyStage];
+}
+document.getElementById("toybtn").onclick = () => {
+  clearTimeout(toyTimer);
+  toyNews = [0, 1, 2, 3].map(() => Math.random() < 0.5 ? -1 : 1);
+  if (toyNews.every(v => v === toyNews[0])) toyNews[2] *= -1;
+  toyStage = 1; drawToy();
+  toyTimer = setTimeout(() => { toyStage = 2; drawToy(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400);
+};
+
+// --- figure 1: cumulative net log return
+function drawFig1() {
+  const svg = document.getElementById("fig1"), W = boxW(svg), H = 260, L = 44, R = lang === "zh" ? 58 : 78, Tp = 12, B = 30, m = AT.fig1_months, sA = AT.fig1.Attention, sB = AT.fig1.Baseline;
+  const x = v => L + (v - m[0]) / (m[m.length - 1] - m[0]) * (W - L - R), hi = 350, y = v => Tp + (hi - v) / hi * (H - Tp - B);
+  let s = [0, 100, 200, 300].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#1c1f21"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#7c858b">${t}%</text>`).join("");
+  (W < 500 ? [100, 200, 300] : [100, 150, 200, 250, 300]).forEach(t => s += `<text x="${x(t)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#7c858b">${t}</text>`);
+  const path = ser => ser.map((v, i) => (i ? "L" : "M") + x(m[i]).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  s += `<path d="${path(sB)}" fill="none" stroke="${CB}" stroke-width="2"/><path d="${path(sA)}" fill="none" stroke="${CA}" stroke-width="2"/>`;
+  s += `<text x="${W - R + 8}" y="${y(sA[sA.length - 1]) + 4}" font-size="13" font-weight="600" fill="#f3f5f6">${T[lang].lg_attn}</text>`;
+  s += `<text x="${W - R + 8}" y="${y(sB[sB.length - 1]) + 4}" font-size="13" font-weight="600" fill="#f3f5f6">${T[lang].lg_base}</text>`;
+  s += `<circle cx="${W - R}" cy="${y(sA[sA.length - 1])}" r="4" fill="${CA}"/><circle cx="${W - R}" cy="${y(sB[sB.length - 1])}" r="4" fill="${CB}"/>`;
+  s += `<text x="${L}" y="${H - 8}" font-size="11" fill="#7c858b" text-anchor="end" dx="-8">${lang === "zh" ? "月" : "month"}</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+
+// --- results explorer
+function drawEx() {
+  segBtns("exk", KS.map(k => (+k).toString()), exK, i => { exK = i; drawEx(); });
+  const ci = +document.getElementById("excost").value, k = KS[exK], c = COSTS[ci];
+  document.getElementById("excostv").textContent = c + (lang === "zh" ? " 基点" : " bps");
+  const [mid, lo, hi] = AT.fig3[`${k}|${c}`], el = document.getElementById("exadv");
+  el.textContent = sgn(mid); el.style.color = mid > 0.05 ? GOOD : mid < -0.05 ? BAD : "#f3f5f6";
+  document.getElementById("exband").textContent = T[lang].ex_band.replace("{lo}", sgn(lo)).replace("{hi}", sgn(hi));
+  // small line chart across costs
+  const W = 300, H = 170, L = 34, R = 10, Tp = 10, B = 26, ymin = -0.8, ymax = 2.2;
+  const x = j => L + j / 4 * (W - L - R), y = v => Tp + (ymax - v) / (ymax - ymin) * (H - Tp - B);
+  const pts = COSTS.map(cc => AT.fig3[`${k}|${cc}`]);
+  let s = [-0.5, 0, 0.5, 1, 1.5, 2].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? "#555c61" : "#1c1f21"}"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="#7c858b">${t}</text>`).join("");
+  s += `<path d="${pts.map((p, j) => (j ? "L" : "M") + x(j) + "," + y(p[2])).join("")}${pts.slice().reverse().map((p, j) => "L" + x(4 - j) + "," + y(p[1])).join("")}Z" fill="${CA}" opacity=".18"/>`;
+  s += `<path d="${pts.map((p, j) => (j ? "L" : "M") + x(j) + "," + y(p[0])).join("")}" fill="none" stroke="${CA}" stroke-width="2"/>`;
+  pts.forEach((p, j) => s += `<circle cx="${x(j)}" cy="${y(p[0])}" r="${j === ci ? 6 : 3.5}" fill="${j === ci ? "#f3f5f6" : CA}"/><text x="${x(j)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="${j === ci ? "#f3f5f6" : "#7c858b"}">${COSTS[j]}</text>`);
+  document.getElementById("exline").innerHTML = s;
+  const t3 = AT.table3[k];
+  document.getElementById("ext3").innerHTML = `<tr><th>${T[lang].th_metric}</th><th>${T[lang].th_base}</th><th>${T[lang].th_attn}</th></tr>` +
+    [["r_gross", "gross", 2, ""], ["r_net", "net", 2, ""], ["r_turn", "turnover", 0, "%"]].map(([key, f, d, u]) =>
+      `<tr><td>${T[lang][key]}</td><td>${t3["Baseline " + f].toFixed(d)}${u}</td><td>${t3["Attention " + f].toFixed(d)}${u}</td></tr>`).join("");
+  const t5 = AT.table5[k], keys = [["k1", "1. Alpha t >= 2"], ["k2", "2. Sharpe gain >= 0.2"], ["k3", "3. Turnover <= 1.2x"], ["k_all", "All three"]];
+  document.getElementById("expass").innerHTML = keys.map(([key, col]) => `<span>${T[lang][key]}</span><b>${t5[col]}%</b><div class="pb"><i style="width:${t5[col]}%"></i></div>`).join("");
+}
+document.getElementById("excost").addEventListener("input", drawEx);
+
+// --- heatmap
+function drawHM() {
+  segBtns("hmk", [T[lang].hm_0, T[lang].hm_1], hmK, i => { hmK = i; drawHM(); });
+  const names = lang === "zh" ? ["价值", "质量", "新闻", "关联 1", "关联 2", "关联 3", "关联 4"] : ["Value", "Quality", "News", "Link 1", "Link 2", "Link 3", "Link 4"];
+  const svg = document.getElementById("hm"), W = boxW(svg), L = W < 500 ? 78 : 150, cs = Math.min(46, Math.floor((W - L - 56) / 7)), Tp = 14, fs = cs < 40 ? 10 : 11;
+  const M = AT.fig4[hmK ? "1.0" : "0.0"], vmax = 8.3;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Tp + 7 * cs + 92}`);
+  const mix = t => { const a = [20, 22, 24], b = [231, 102, 36]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`; };
+  let s = "";
+  M.forEach((row, i) => {
+    s += `<text x="${L - 10}" y="${Tp + i * cs + cs / 2 + 4}" text-anchor="end" font-size="12" fill="#b4bbc0">${names[i]}</text>`;
+    row.forEach((v, j) => {
+      const t = Math.min(1, v / vmax);
+      s += `<rect x="${L + j * cs + 1}" y="${Tp + i * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="4" fill="${mix(Math.pow(t, 0.8))}"><title>${names[i]} × ${names[j]}: ${v.toFixed(1)}%</title></rect>`;
+      s += `<text x="${L + j * cs + cs / 2}" y="${Tp + i * cs + cs / 2 + 4}" text-anchor="middle" font-size="${fs}" fill="${t > 0.45 ? "#fff" : "#9aa3a8"}">${v.toFixed(1)}</text>`;
+    });
+  });
+  names.forEach((n, j) => s += `<text transform="translate(${L + j * cs + cs / 2},${Tp + 7 * cs + 12}) rotate(-35)" text-anchor="end" font-size="12" fill="#b4bbc0">${n}</text>`);
+  s += `<text x="${L + 3.5 * cs}" y="${Tp + 7 * cs + 74}" text-anchor="middle" font-size="12" fill="#7c858b">${T[lang].hm_x} (c)</text>`;
+  if (W >= 500) s += `<text transform="translate(18,${Tp + 3.5 * cs}) rotate(-90)" text-anchor="middle" font-size="12" fill="#7c858b">${T[lang].hm_y} (b)</text>`;
+  const gx = L + 7 * cs + 18, gh = 7 * cs / 11;
+  for (let q = 0; q <= 10; q++) s += `<rect x="${gx}" y="${Tp + (10 - q) * gh}" width="12" height="${gh + 0.5}" fill="${mix(Math.pow(q / 10, 0.8))}"/>`;
+  [0, 4, 8].forEach(v => s += `<text x="${gx + 17}" y="${Tp + (10.5 - v / vmax * 10) * gh + 4}" font-size="11" fill="#7c858b">${v}%</text>`);
+  svg.innerHTML = s;
+}
+function drawSet() {
+  document.getElementById("settbl").innerHTML = `<tr><th>${T[lang].th_param}</th><th style="text-align:left">${T[lang].th_val}</th></tr>` +
+    T[lang].set_rows.split(";").map(r => { const [k, v] = r.split("|"); return `<tr><td>${k}</td><td style="text-align:left">${v}</td></tr>`; }).join("");
+  document.querySelectorAll(".eq-follow").forEach(e => e.textContent = lang === "zh" ? "是跟随股" : "is a follower");
+}
+function renderPage() {
+  drawSet(); drawToy(); drawFig1(); drawEx(); drawHM();
+  const p = document.getElementById("chk");
+  p.innerHTML = T[lang].s2_p3.replace("{own}", AT.table1[0].toFixed(3)).replace("{peer}", AT.table1[1].toFixed(3));
+}
+boot();
+</script>
+</body>
+</html>

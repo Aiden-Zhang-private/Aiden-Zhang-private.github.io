@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Five-asset portfolio · Yunxu (Aiden) Zhang</title>
+<style>
+:root{
+  --bg:#000; --raise:rgba(255,255,255,.045); --raise2:rgba(255,255,255,.09); --line:#26292c;
+  --text:#b4bbc0; --head:#f3f5f6; --muted:#7c858b; --focus:#9fd6dc;
+  --c1:#2fa267; --c2:#52b371; --c3:#86c076; --c4:#dcbc3f; --c5:#e3922d; --c6:#dd6a3c; --c7:#cf4a3e;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#2b3a44;color:var(--head)}
+a{color:var(--head);text-decoration-color:#555c61;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--head)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.glow{transition:none}}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2}
+p{margin:0 0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(96,136,176,.17),transparent 72%)}
+.glow.on{opacity:1}
+.layout{position:relative;z-index:1}
+.layout>*{min-width:0}
+.layout{max-width:1320px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:88px}
+.side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+.side h1{font-size:44px;letter-spacing:-.02em}
+.side h1 a{text-decoration:none;color:inherit}
+.side .role{color:var(--head);font-size:18px;margin:12px 0 14px;font-weight:500}
+.side .blurb{color:var(--muted);max-width:30ch;margin:0}
+.nav{list-style:none;padding:0;margin:56px 0 0}
+.side.bare .nav{margin-top:0}
+.nav a{display:flex;align-items:center;gap:16px;padding:8px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.nav a .ln{display:block;width:32px;height:1px;background:var(--muted);transition:width .25s,background .25s}
+.nav a:hover,.nav a.on{color:var(--head)}
+.nav a:hover .ln,.nav a.on .ln{width:64px;background:var(--head)}
+.side .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.side .foot a{color:var(--text)}
+.lang{background:none;border:1px solid var(--line);color:var(--head);border-radius:999px;padding:4px 12px;font:600 13px var(--sans);cursor:pointer}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}
+  .side{position:static;height:auto;padding:56px 0 8px}
+  .nav{display:none}
+  .side .foot{margin-top:24px}
+}
+.main{padding:88px 0 96px;max-width:800px}
+section{margin-bottom:104px;scroll-margin-top:40px}
+.sec-h{font-size:14px;font-weight:700;color:var(--head);margin-bottom:24px}
+.cap{font-size:14px;color:var(--muted);margin:10px 2px 26px}
+.fig{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:26px}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.scale span{height:10px;border-radius:3px}
+.scale-n{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.btn{display:inline-block;background:transparent;cursor:pointer;font-family:var(--sans);line-height:1.4;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--head)}
+.btn.primary{background:var(--head);color:#000;border-color:var(--head)}
+.btn:hover{border-color:var(--head)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+
+.essay h2{font-size:34px;letter-spacing:-.01em;margin-bottom:10px;line-height:1.2}
+.essay .kicker{font-size:14px;color:var(--muted);margin-bottom:26px}
+.essay h3{font-size:22px;margin:64px 0 14px;scroll-margin-top:40px}
+.essay h4{font-size:16px;color:var(--head);margin:30px 0 8px}
+.essay p,.essay li{max-width:64ch}
+.essay ul{padding-left:20px}
+.essay li{margin-bottom:8px}
+.essay b{color:var(--head);font-weight:600}
+.back{font-size:14px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--head)}
+.note{border-left:2px solid var(--line);padding:2px 0 2px 16px;color:var(--muted);font-size:15px;margin:22px 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#000;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;color:var(--muted);font:600 13px var(--sans);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--raise2);color:var(--head)}
+.figrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.figrow .seg{margin-bottom:0}
+.ctl{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;font-size:14px;margin:10px 0}
+.ctl output{color:var(--head);font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:#e6eaec}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+.stats div{font-size:12px;color:var(--muted);line-height:1.4}
+.stats b{display:block;font-size:24px;color:var(--head);line-height:1.25;font-weight:700}
+.stats i{font-style:normal;font-size:12px;display:block;min-height:17px}
+.up{color:#5fc48a}.down{color:#eb6263}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.tbl th{font-weight:600;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{text-align:right;padding:8px 10px;border-bottom:1px solid #16181a}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td:first-child{color:var(--head)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .sum td{border-top:1px solid var(--line);font-weight:700;color:var(--head)}
+.tblwrap{overflow-x:auto}
+svg text{font-family:var(--sans)}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.tip{font-size:14px;color:var(--head);min-height:24px;margin-top:8px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
+.steps button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--muted);font:14px/1.5 var(--sans);cursor:pointer}
+.steps button:hover{background:var(--raise)}
+.steps button.done{color:var(--text)}
+.steps button.cur{background:var(--raise2);color:var(--head)}
+.steps button .k{font-weight:700}
+.steps button .d{font-variant-numeric:tabular-nums}
+.why{font-size:15px;color:var(--text);margin:16px 0 0;min-height:76px}
+.code{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.025)}
+.code .bar{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.code pre{margin:0;padding:16px;overflow:auto;max-height:460px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfd6da;tab-size:4}
+.code .c,.code .c1,.code .cm,.code .sd{color:#6f7a80;font-style:italic}
+.code .k,.code .kn,.code .kc,.code .ow,.code .kd{color:#9fd6dc}
+.code .s,.code .s1,.code .s2,.code .sa,.code .sb,.code .si{color:#d9c48f}
+.code .m,.code .mi,.code .mf{color:#e3a77a}
+.code .nf,.code .fm{color:#f3f5f6;font-weight:600}
+.code .nb,.code .bp{color:#b9c6f0}
+.shot{margin:22px 0 6px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.vid{margin:0 0 8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#02040b;aspect-ratio:1280/676}
+.vid video,.vid iframe{display:block;width:100%;height:100%;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.legend i.sq{width:10px;height:10px;border-radius:3px}
+.foot-note{font-size:13px;color:var(--muted);margin-top:64px}
+@media (max-width:640px){
+  .essay h2{font-size:28px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctl{grid-template-columns:96px 1fr 52px;gap:8px}
+  .fig{padding:18px 14px}
+  .tbl{font-size:12.5px}.tbl th,.tbl td{padding:7px 6px}
+}
+.eq{text-align:center;font-size:19px;color:var(--head);margin:18px 0 22px;font-family:"Times New Roman",Georgia,serif;max-width:none!important}
+.eq i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:1px solid var(--head);padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.fig + p{margin-top:24px}
+.tbl th{white-space:nowrap}
+
+.jobs td:first-child{white-space:nowrap;font-weight:600;vertical-align:top}
+.jobs td{text-align:left!important;vertical-align:top;line-height:1.55}
+.jobs i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.wfnav{display:flex;gap:8px;margin-top:6px}
+.big{font-size:40px;font-weight:700;color:var(--head);line-height:1.1}
+.q{font-size:20px;line-height:1.5;color:var(--head);border-left:2px solid var(--head);padding-left:18px;margin:20px 0 24px;max-width:60ch}
+.vbar{display:inline-block;height:8px;border-radius:2px;background:#d9e0e4;vertical-align:middle}
+@media (max-width:640px){.jobs td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="side bare">
+    <nav><ul class="nav">
+      <li><a href="../index.html#projects"><span class="ln"></span><span data-i18n="nav_home"></span></a></li>
+      <li><a href="#s1"><span class="ln"></span><span data-i18n="nav_s1"></span></a></li>
+      <li><a href="#s2"><span class="ln"></span><span data-i18n="nav_s2"></span></a></li>
+      <li><a href="#s3"><span class="ln"></span><span data-i18n="nav_s3"></span></a></li>
+      <li><a href="#s4"><span class="ln"></span><span data-i18n="nav_s4"></span></a></li>
+      <li><a href="#s5"><span class="ln"></span><span data-i18n="nav_s5"></span></a></li>
+    </ul></nav>
+    <div class="foot">
+      <a href="mailto:Aidenzzz2024@outlook.com" data-i18n="email"></a>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </header>
+
+  <main class="main essay">
+    <a class="back" href="../index.html#projects" data-i18n="back"></a>
+    <h2 data-i18n="title"></h2>
+    <div class="kicker" data-i18n="kicker"></div>
+    <p data-i18n="intro1"></p>
+    <p data-i18n="intro2"></p>
+
+    <h3 id="s1" data-i18n="s1_h"></h3>
+    <p data-i18n="s1_p"></p>
+    <div class="fig tblwrap"><table class="tbl jobs" id="jobs"></table></div>
+
+    <h4 data-i18n="s1b_h"></h4>
+    <p data-i18n="s1b_p"></p>
+    <ul><li data-i18n="b1"></li><li data-i18n="b2"></li><li data-i18n="b3"></li><li data-i18n="b4"></li><li data-i18n="b5"></li><li data-i18n="b6"></li><li data-i18n="b7"></li></ul>
+
+    <h3 id="s2" data-i18n="s2_h"></h3>
+    <p data-i18n="s2_p1"></p>
+    <p data-i18n="s2_p2"></p>
+    <div class="fig">
+      <div class="seg" id="wfm" role="group"></div>
+      <div class="stats" id="wfstats"></div>
+      <svg class="chart" id="wfchart" viewBox="0 0 640 230" role="img"></svg>
+      <div class="wfnav"><button class="btn" id="wfprev" type="button" data-i18n="wf_prev"></button><button class="btn primary" id="wfnext" type="button" data-i18n="wf_next"></button></div>
+      <p class="why" id="wfwhy" aria-live="polite"></p>
+      <ol class="steps" id="wfsteps"></ol>
+    </div>
+    <p class="cap" data-i18n="s2_cap"></p>
+
+    <h3 id="s3" data-i18n="s3_h"></h3>
+    <p data-i18n="s3_p1"></p>
+    <div class="fig">
+      <div class="figrow"><div class="seg" id="conf" role="group"></div></div>
+      <div class="tblwrap"><table class="tbl" id="vartbl"></table></div>
+    </div>
+    <p class="cap" data-i18n="var_cap"></p>
+    <p data-i18n="s3_p2"></p>
+    <figure class="shot" style="margin-bottom:0"><img src="media/gpd_fit.jpg" alt="" loading="lazy" width="1400" height="417"></figure>
+    <p class="cap" data-i18n="shot_cap"></p>
+
+    <h4 data-i18n="s3_h2"></h4>
+    <p data-i18n="s3_p3"></p>
+    <div class="fig">
+      <div class="seg" id="tdsort" role="group"></div>
+      <svg class="chart" id="tdchart" viewBox="0 0 640 340" role="img"></svg>
+    </div>
+    <p class="cap" data-i18n="td_cap"></p>
+
+    <h3 id="s4" data-i18n="s4_h"></h3>
+    <p data-i18n="s4_p1"></p>
+
+    <h4 data-i18n="s4_h_hist"></h4>
+    <div class="fig">
+      <div class="seg" id="hist" role="group"></div>
+      <div class="stats" id="histstats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+      <svg class="chart" id="histchart" viewBox="0 0 640 170" role="img"></svg>
+    </div>
+
+    <h4 data-i18n="s4_h_hypo"></h4>
+    <div class="fig">
+      <div class="seg" id="hypo" role="group"></div>
+      <div id="hyposl"></div>
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)"><span data-i18n="hypo_imp"></span><div class="big" id="hypoimp" aria-live="polite"></div></div>
+    </div>
+    <p class="cap" data-i18n="hypo_cap"></p>
+
+    <h4 data-i18n="s4_h_rev"></h4>
+    <p data-i18n="rev_p"></p>
+    <p class="eq"><i>x</i>* = −<i>L</i> · <span class="frac"><span>Σ<i>w</i></span><span><i>w</i><sup>⊤</sup>Σ<i>w</i></span></span></p>
+    <div class="fig">
+      <div class="ctl"><label for="revL" data-i18n="rev_loss"></label><input type="range" id="revL" min="1" max="30" step="1" value="10"><output id="revLv"></output></div>
+      <svg class="chart" id="revchart" viewBox="0 0 640 170" role="img"></svg>
+      <div class="tip" id="revsig" aria-live="polite"></div>
+    </div>
+    <p class="cap" data-i18n="rev_cap"></p>
+
+    <h3 id="s5" data-i18n="s5_h"></h3>
+    <p data-i18n="s5_p1"></p>
+    <p class="q" data-i18n="s5_q"></p>
+    <p data-i18n="s5_p2"></p>
+
+    <h4 data-i18n="s5_h2"></h4>
+    <div class="code"><div class="bar"><span data-i18n="code1"></span><span>Python</span></div><pre><span class="k">def</span><span class="w"> </span><span class="nf">perform_stress_test</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">returns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                       <span class="n">historical_windows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                       <span class="n">hypothetical</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                       <span class="n">reverse_losses</span><span class="o">=</span><span class="p">(</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Historical replay, hypothetical shocks and reverse stress testing.</span>
+
+<span class="sd">    All three are reported for the portfolio under test and for the 1/N</span>
+<span class="sd">    benchmark, so that any difference in resilience is visible.</span>
+<span class="sd">    """</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">RETURNS_DAILY</span> <span class="k">if</span> <span class="n">returns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">returns</span>
+    <span class="n">assets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">assets</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">Sigma</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">cov</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"historical"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"hypothetical"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"reverse"</span><span class="p">:</span> <span class="p">{}}</span>
+    <span class="c1"># ... default scenarios and the historical replay are omitted from this excerpt ...</span>
+
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">shocks</span> <span class="ow">in</span> <span class="n">hypothetical</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">shocks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">assets</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"hypothetical"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"portfolio impact"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">vec</span><span class="p">),</span>
+            <span class="s2">"shock vector"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">vec</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">assets</span><span class="p">),</span>
+        <span class="p">}</span>
+
+    <span class="n">denom</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">Sigma</span> <span class="o">@</span> <span class="n">w</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="n">reverse_losses</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">Sigma</span> <span class="o">@</span> <span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"reverse"</span><span class="p">][</span><span class="n">L</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"shock vector"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">assets</span><span class="p">),</span>
+            <span class="s2">"check w'x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">x</span><span class="p">),</span>
+            <span class="s2">"mahalanobis"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">Sigma</span><span class="p">)</span> <span class="o">@</span> <span class="n">x</span><span class="p">)),</span>
+            <span class="s2">"daily sigmas"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">L</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">denom</span><span class="p">)),</span>
+        <span class="p">}</span>
+
+    <span class="n">results</span><span class="p">[</span><span class="s2">"weights"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">assets</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"Sigma"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">Sigma</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">assets</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">assets</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">results</span></pre></div>
+    <div class="code"><div class="bar"><span data-i18n="code2"></span><span>Python</span></div><pre><span class="k">def</span><span class="w"> </span><span class="nf">analyze_tail_risk</span><span class="p">(</span><span class="n">losses</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">threshold_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+                     <span class="n">run_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">conditional</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                     <span class="n">confidence</span><span class="o">=</span><span class="p">(</span><span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.995</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Peaks-over-threshold analysis with a generalised Pareto fit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : Series of losses (positive = loss). Defaults to the portfolio.</span>
+<span class="sd">    threshold_q : quantile defining the POT threshold.</span>
+<span class="sd">    run_days : declustering run length in days.</span>
+<span class="sd">    conditional : if True, fit on volatility-filtered residuals and rescale</span>
+<span class="sd">        by current conditional volatility (McNeil and Frey, 2000).</span>
+
+<span class="sd">    Returns a dict with fitted parameters, risk measures and diagnostics.</span>
+<span class="sd">    """</span>
+    <span class="n">losses</span> <span class="o">=</span> <span class="n">LOSSES</span> <span class="k">if</span> <span class="n">losses</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">losses</span>
+
+    <span class="k">if</span> <span class="n">conditional</span><span class="p">:</span>
+        <span class="n">filt</span> <span class="o">=</span> <span class="n">filter_volatility</span><span class="p">(</span><span class="n">losses</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">filt</span><span class="p">[</span><span class="s2">"resid"</span><span class="p">],</span> <span class="n">filt</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span>
+        <span class="n">scale_now</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sigma</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">basis</span> <span class="o">=</span> <span class="n">filt</span><span class="p">[</span><span class="s2">"method"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">data</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">scale_now</span><span class="p">,</span> <span class="n">basis</span> <span class="o">=</span> <span class="n">losses</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"unconditional"</span>
+
+    <span class="n">u</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">threshold_q</span><span class="p">))</span>
+    <span class="n">exc_idx</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">data</span> <span class="o">&gt;</span> <span class="n">u</span><span class="p">]</span>
+    <span class="n">declustered</span> <span class="o">=</span> <span class="n">decluster</span><span class="p">(</span><span class="n">exc_idx</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">run_days</span><span class="o">=</span><span class="n">run_days</span><span class="p">)</span>
+    <span class="n">excesses</span> <span class="o">=</span> <span class="p">(</span><span class="n">declustered</span> <span class="o">-</span> <span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">excesses</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"only </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">excesses</span><span class="p">)</span><span class="si">}</span><span class="s2"> exceedances — threshold too high"</span><span class="p">)</span>
+
+    <span class="n">xi</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">genpareto</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">excesses</span><span class="p">,</span> <span class="n">floc</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">n_u</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">declustered</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">gpd_var</span><span class="p">(</span><span class="n">q</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">u</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">n</span> <span class="o">/</span> <span class="n">n_u</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">u</span> <span class="o">+</span> <span class="p">(</span><span class="n">beta</span> <span class="o">/</span> <span class="n">xi</span><span class="p">)</span> <span class="o">*</span> <span class="p">(((</span><span class="n">n</span> <span class="o">/</span> <span class="n">n_u</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">xi</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">measures</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">confidence</span><span class="p">:</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">gpd_var</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+        <span class="n">es</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">-</span> <span class="n">xi</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">xi</span><span class="p">)</span> <span class="k">if</span> <span class="n">xi</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="n">measures</span><span class="p">[</span><span class="n">q</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"VaR"</span><span class="p">:</span> <span class="n">v</span> <span class="o">*</span> <span class="n">scale_now</span><span class="p">,</span> <span class="s2">"ES"</span><span class="p">:</span> <span class="n">es</span> <span class="o">*</span> <span class="n">scale_now</span><span class="p">}</span>
+    <span class="o">...</span></pre></div>
+    <p data-i18n="code_note"></p>
+    <div class="acts"><a class="btn" href="https://github.com/Aiden-Zhang-private/five-asset-portfolio-risk" data-i18n="gh"></a></div>
+    <p class="foot-note" data-i18n="foot"></p>
+  </main>
+</div>
+<script>
+const T = {"zh": {"doc_title": "五资产组合 · 张云旭", "nav_s1": "选资产", "nav_s2": "数据修正", "nav_s3": "尾部风险", "nav_s4": "压力测试", "nav_s5": "结论与代码", "title": "五资产组合：数据修正、尾部风险与压力测试", "kicker": "AI 驱动的投资与风险管理（悉尼科技大学）· 小组作业 · Python / Jupyter", "intro1": "这是悉尼科技大学「AI 驱动的投资与风险管理」课程的两人小组作业。题目要求用五个跨市场资产搭一个等权组合，先审计数据和计算口径，再评估组合的尾部风险。本页展示的三部分由张云旭完成：数据获取与清洗（A1）、八步数据修正（A2），以及尾部风险与压力测试（扩展 1）。基准风险报告、组合优化和讨论部分（A3、A4、扩展 2、Part C）由组员 Junlin Gao 完成，完整代码在 GitHub 上。", "intro2": "下面的数字都来自 notebook 的实际输出，图表是按这些输出重画的，可以直接点按、拖动。", "s1_h": "五个资产，各有分工", "s1_p": "资产是倒过来选的：先确定后面每一节需要什么样的数据问题，再挑能制造出这个问题的资产。数据为日度，下载区间从 2015 年 1 月到 2026 年 8 月；以太坊在 Yahoo Finance 上的历史从 2017 年 11 月开始，所以五个资产对齐后的共同样本是 2017 年 11 月 9 日至 2026 年 8 月 18 日，以澳元为本币。", "a_TSLA": "两次拆股，累计 15:1。原始价格里它像是一天跌了 77%，足以检验复权处理；高波动也给尾部分析提供样本。", "a_RIO": "在澳交所以澳元交易，交易日历和美股不同，分红高且不规律，包括 2021 年的特别分红。", "a_TLT": "长久期美国国债。2022 年它和股票的相关性由负转正，让相关性分析有东西可看。", "a_GLD": "对照组。黄金 ETF 不分红，原始价和复权价完全一致，用来证明某些修正确实不起作用。", "a_ETH": "全年 365 天交易，让“年化用多少天”和“休市日怎么处理”成为真问题，尾部也够厚。", "th_asset": "资产", "th_job": "它在作业里的作用", "s2_h": "从 0.403 到 0.677：八步数据修正", "s2_p1": "如果直接拿下载的价格算，这个等权组合的夏普比率是 0.403。依次修正八个数据和口径问题之后，是 0.677。关键是一次只改一件事，这样才能看出每一步各自贡献了多少。", "s2_p2": "点击左侧任意一步，或用下面的按钮逐步前进。", "wf_prev": "上一步", "wf_next": "下一步", "m_sharpe": "夏普比率", "m_ret": "年化收益", "m_vol": "年化波动", "m_mdd": "最大回撤", "st0": "天真算法", "st1": "分红与拆股", "st2": "交易日历对齐", "st3": "异常值筛查", "st4": "统一为澳元", "st5": "前视偏差", "st6": "扣除无风险利率", "st7": "实测年化天数", "st8": "几何平均", "why0": "直接用下载的收盘价：拆股没有还原，分红没有计入，三套交易日历混在一起，美元和澳元直接相加，按 252 天年化，用算术平均。", "why1": "还原特斯拉的两次拆股，并计入 TLT 和力拓的分红。原始价格里，拆股看起来像单日暴跌 77% 和 67%，没有任何投资者真的经历过。这是对夏普比率影响最大的一步（+0.199）。", "why2": "四个资产在美股日历上交易，力拓在澳交所，以太坊全年无休。天真做法把所有日期取并集再向前填充，股票和 ETF 因此约有七分之二的日子收益恰好为 0（即周末），波动率被稀释。修正后以美股日历为主：澳交所休市时力拓沿用前一日价格。这一步对年化收益的影响最大（+9.1 个百分点）。", "why3": "用 Ince 和 Porter（2006）的标准筛查录入错误：连续两天大幅波动并且几乎完全反转才算错误。22 个观测被标记，逐一核对后都是真实行情（例如 2020 年 3 月），没有删除任何数据。指标不变，这本身就是结论。", "why4": "把四个美元资产按当日汇率换算成澳元。样本期内澳元兑美元贬值 7.4%，所以换算后美元资产的澳元收益更高，方向和第一步相反。", "why5": "四个指标都是全样本统计量，没有用滚动窗口，所以这一步理论上不改变任何数字，实测变化也为 0。notebook 另外用居中窗口和滞后窗口的滚动波动率，演示了前视偏差在什么情况下会出现。", "why6": "夏普比率应该用超额收益计算。无风险收益采用澳储行的现金利率总回报指数，和澳元本币一致。夏普比率因此下降 0.053。", "why7": "252 天只是惯例。数一下数据里每年实际有多少个交易日：完整年份平均 251.4 天，所以用 251。若让以太坊保留自己的 365 天日历，年化波动会被高估约 20%。", "why8": "投资者实际拿到的是几何平均收益。年化收益因此下降 5.95 个百分点；夏普比率按惯例仍用算术均值，所以不变。", "s2_cap": "八步之中，有三步提高夏普比率，两步降低，三步不变。净变化 0.275，各步变化绝对值之和 0.383，两者之比 0.72：修正之间有一部分互相抵消，只看首尾两个数会低估天真算法错得有多远。", "s3_h": "尾部风险：先问模型能不能用", "s3_p1": "尾部风险用三种方法对比：历史模拟、正态分布、t 分布，以及极值理论（对超过阈值的损失拟合广义帕累托分布）。下表是组合的单日损失。", "conf": "置信水平", "th_method": "方法", "m_hist": "历史模拟", "m_norm": "正态分布", "m_t": "t 分布", "m_evt": "极值理论", "s3_p2": "正态分布在 99% 和 99.5% 处明显低估尾部：99.5% 时比极值理论的估计低 16.8%。但极值理论本身也有问题：形状参数的 95% 置信区间跨过 0，而且换一个阈值，它的值会变动约 0.97。也就是说，这个样本不足以判断尾部到底有多厚，外推出来的数字并不比历史估计更可靠。", "shot_cap": "notebook 原图：超阈值损失的 QQ 图、尾部生存函数和拟合密度。", "s3_h2": "危机中哪些资产会一起跌", "s3_p3": "相关系数衡量的是整个分布，危机时更关心的是“一个资产大跌时，另一个也大跌的概率”。下图是 95% 分位上的尾部相依系数，除以独立情况下的基准值（0.05）。", "sort_tail": "按尾部相依排序", "sort_corr": "按相关系数排序", "td_cap": "TLT 和 GLD 的尾部一起下跌的频率是独立情况的 5.6 倍；力拓和 TLT 只有 0.36 倍，是组合里真正起到分散作用的一对。两种排序差别很大，只看相关系数选不出这一对。", "td_ind": "独立", "s4_h": "压力测试：三种问法", "s4_p1": "三种压力测试回答的问题不同。历史情景回放真实发生过的危机；假设情景可以设想没发生过的冲击；反向压力测试先定下亏损金额，再反推最可能导致它的冲击。", "s4_h_hist": "历史情景", "sc_covid": "2020 新冠暴跌（24 个交易日）", "sc_2022": "2022 年回撤（198 个交易日）", "h_total": "组合总收益", "h_worst": "最差单日", "h_mdd": "期间最大回撤", "s4_h_hypo": "假设情景：自己设定冲击", "hp_1": "风险偏好骤降", "hp_2": "通胀冲击", "hp_3": "全面抛售", "hp_custom": "自定义", "hypo_imp": "等权组合的损益", "hypo_cap": "组合权重各 20%，所以组合损益就是五个冲击的平均值。拖动任一滑块即可自定义情景。", "s4_h_rev": "反向压力测试：亏多少才算极端", "rev_p": "在所有能造成指定亏损 L 的单日冲击里，按估计的协方差矩阵，马氏距离最小（即最可能出现）的那个是：", "rev_loss": "组合单日亏损", "rev_sig": "相当于 {s} 个日波动率。", "rev_cap": "冲击的大小和每个资产与组合的协方差成正比，而不只看它自己的波动率。要让组合单日亏 10%，最可能的情形是以太坊跌约 27%、特斯拉跌约 16%，另外三个资产各只跌 2% 到 3%。", "s5_h": "给风险委员会的建议", "s5_p1": "作业要求给出一个明确建议，而不是罗列方法。最终的建议是：", "s5_q": "报告预期损失（ES），不要用 VaR。99% 水平上采用历史估计，而不是极值理论估计。这个样本不支持报告 99.5% 以上的任何数字。", "s5_p2": "理由分别来自上面的诊断：VaR 不满足次可加性，组合的 VaR 可能大于各部分之和，没法在各持仓之间一致地分配风险预算，巴塞尔的市场风险新框架也因此改用 97.5% 的 ES；极值理论的形状参数在这个样本里识别不出来；而 99.5% 以上已经接近样本中的最大单日亏损（11.63%），历史估计在那里只是在报告最大值。", "s5_h2": "代码节选", "code1": "反向压力测试（节选自 perform_stress_test）", "code2": "广义帕累托拟合与尾部指标（节选自 analyze_tail_risk）", "code_note": "上面只节选了两段。完整的 notebook（包括组员负责的部分）放在 GitHub 上。", "foot": "数据来源：Yahoo Finance、澳储行（RBA）。数字来自课程作业 notebook 的输出。", "pct_pts": "个百分点", "var_cap": "数值为组合单日损失。浅色条是 VaR（在该置信水平下的损失上限），深色条是 ES（一旦超过 VaR，平均会亏多少）。", "gh": "在 GitHub 上查看完整代码", "s1b_h": "数据从哪里来，以及发现的几个问题", "s1b_p": "数据获取部分（A1）的目标是在算任何指标之前，先确认拿到的数据就是以为拿到的数据。", "b1": "<b>来源。</b>价格来自 Yahoo Finance（yfinance，设置 auto_adjust=False，同时取原始收盘价和复权价）；汇率用 AUDUSD=X；无风险利率用澳储行 F1 表的现金利率总回报指数；澳储行 F11.1 表的官方汇率用于交叉核对。所有下载都有缓存，没有网络也能完整重跑。", "b2": "<b>“原始价”并不原始。</b>Yahoo 返回的原始收盘价其实已经做过拆股调整，只是没有调分红。证据是特斯拉复权价与原始价之比恰好为 1.00，真正的成交价应约为 1/15。因此 notebook 先用拆股记录把真实成交价还原出来，否则第一步修正只测到了分红。", "b3": "<b>分红的影响有多大。</b>在样本起点，力拓的原始价比复权价高 110.8%，TLT 高 38.0%；黄金、特斯拉和以太坊没有分红，比值为 1。", "b4": "<b>两个官方汇率也不一致。</b>Yahoo 的澳元兑美元收盘价和澳储行公布的汇率（WM/Reuters 在某一时点的定盘价）平均相差 22.4 个基点，所以换算成澳元的收益，报到两位有效数字以上没有意义。", "b5": "<b>收益的口径。</b>组合收益用简单收益按权重加总，只在跨时间累加时才转成对数收益。对数收益按权重平均会系统性低估组合收益，而且画出来的净值曲线看起来完全正常。", "b6": "<b>每次运行都自检。</b>8 项断言在每次运行时执行，包括索引单调、无重复日期、无时区、无非正价格、黄金的复权比恒定等，让问题在刚出现时就报错，而不是三节之后才发现数字不对。", "b7": "<b>两人分工的接口。</b>A1 末尾固定了交给后续各节的数据对象：列顺序、索引类型、时区和币种都写死，后面各节只读取这些对象，不再重新下载或清洗。", "email": "邮箱", "nav_home": "首页", "back": "返回首页"}, "en": {"doc_title": "Five-asset portfolio · Yunxu (Aiden) Zhang", "nav_s1": "The assets", "nav_s2": "Data corrections", "nav_s3": "Tail risk", "nav_s4": "Stress tests", "nav_s5": "Verdict and code", "title": "Five-asset portfolio: data corrections, tail risk and stress tests", "kicker": "AI-powered Investment and Risk Management, UTS · group assignment · Python / Jupyter", "intro1": "A two-person group assignment for AI-powered Investment and Risk Management at UTS. The brief: build an equal-weight portfolio of five cross-market assets, audit the data and the calculation conventions, then assess the portfolio's tail risk. The three parts on this page were done by Yunxu (Aiden) Zhang: data acquisition and cleaning (A1), the eight-step correction audit (A2), and tail risk and stress testing (Extension 1). The baseline risk report, portfolio optimisation and discussion (A3, A4, Extension 2, Part C) were done by teammate Junlin Gao; the full code is on GitHub.", "intro2": "Every number below is an actual output of the notebook. The charts are redrawn from those outputs so you can click and drag them.", "s1_h": "Five assets, each with a job", "s1_p": "The assets were chosen backwards: first decide which data problem each later section needs, then pick an asset that creates it. The data are daily, downloaded from January 2015 to August 2026. Ether's history on Yahoo Finance starts in November 2017, so the common sample for all five runs from 9 November 2017 to 18 August 2026, in Australian dollars.", "a_TSLA": "Two splits, 15:1 in total. In raw prices it looks like a 77% one-day fall, which properly tests the adjustment step. Its volatility also feeds the tail analysis.", "a_RIO": "Trades on the ASX in AUD, on a different calendar from US stocks, with large and irregular dividends, including special dividends in 2021.", "a_TLT": "Long-dated US Treasuries. Its correlation with equities turned from negative to positive in 2022, which gives the correlation analysis something to find.", "a_GLD": "The control. A gold ETF pays nothing, so its raw and adjusted prices are identical. It shows which corrections do not bite.", "a_ETH": "Trades 365 days a year, which makes the annualisation factor and non-trading days real questions, and it has genuinely heavy tails.", "th_asset": "Asset", "th_job": "Its job in the assignment", "s2_h": "From 0.403 to 0.677: eight data corrections", "s2_p1": "Computed straight from downloaded prices, the equal-weight portfolio has a Sharpe ratio of 0.403. After fixing eight data and convention problems in turn, it is 0.677. The point is to change one thing at a time, so each step's contribution is visible.", "s2_p2": "Click any step on the left, or use the buttons to move through them.", "wf_prev": "Previous", "wf_next": "Next", "m_sharpe": "Sharpe ratio", "m_ret": "Annual return", "m_vol": "Annual volatility", "m_mdd": "Max drawdown", "st0": "Naive baseline", "st1": "Dividends and splits", "st2": "Calendar alignment", "st3": "Extreme-value screen", "st4": "Convert to AUD", "st5": "Look-ahead", "st6": "Risk-free rate", "st7": "Measured annualisation", "st8": "Geometric mean", "why0": "Downloaded closing prices used as they are: splits not undone, dividends left out, three trading calendars mixed together, US and Australian dollars added as if equal, 252-day annualisation and an arithmetic mean.", "why1": "Undo Tesla's two splits and include the distributions paid by TLT and Rio Tinto. In raw prices the splits look like one-day falls of 77% and 67%, losses no investor ever had. This is the biggest single move in the Sharpe ratio (+0.199).", "why2": "Four assets follow the US calendar, Rio trades on the ASX and Ether never closes. The naive panel takes the union of dates and forward-fills, so the stocks and ETFs show a zero return on about two days in seven (the weekends), diluting volatility. The fix uses the US calendar as the master; when the ASX is shut, Rio keeps the previous close. This step moves the annual return the most (+9.1 pp).", "why3": "Screen for vendor errors with the Ince and Porter (2006) rule: two large consecutive moves that almost fully reverse. 22 observations were flagged; each checked out as a real market move (March 2020, for example), so nothing was removed. No change is itself the finding.", "why4": "Convert the four US-dollar assets to AUD at each day's rate. The Australian dollar fell 7.4% against the US dollar over the sample, so the US assets earn more in AUD terms, which pushes the opposite way to step one.", "why5": "All four statistics use the full sample with no rolling window, so this step should change nothing, and it measurably changes nothing. The notebook also contrasts centred and trailing rolling volatility to show when look-ahead does bite.", "why6": "The Sharpe ratio is defined on excess return. The risk-free return is the RBA cash rate total return index, consistent with the AUD base. The Sharpe ratio falls by 0.053.", "why7": "252 is a convention. Counting the trading days actually in the data gives an average of 251.4 a year in complete years, so 251 is used. Had Ether kept its own 365-day calendar, annual volatility would be overstated by about 20%.", "why8": "The geometric mean is what an investor actually earned. The annual return falls by 5.95 pp; the Sharpe ratio keeps the arithmetic mean by convention, so it does not change.", "s2_cap": "Of the eight steps, three raise the Sharpe ratio, two lower it and three leave it unchanged. The net change is 0.275 against a sum of absolute steps of 0.383, a ratio of 0.72: some corrections cancel, so comparing only the first and last numbers understates how wrong the naive figure was.", "s3_h": "Tail risk: first ask whether the model can be trusted", "s3_p1": "The comparison covers historical simulation, the normal distribution, the Student-t and extreme value theory (a generalised Pareto fit to losses above a threshold). The table shows one-day portfolio losses.", "conf": "Confidence", "th_method": "Method", "m_hist": "Historical", "m_norm": "Normal", "m_t": "Student-t", "m_evt": "EVT", "s3_p2": "The normal distribution clearly understates the tail at 99% and 99.5%: at 99.5% it is 16.8% below the EVT estimate. But EVT has its own problem here. The 95% interval for its shape parameter straddles zero, and the estimate moves by about 0.97 across reasonable thresholds. This sample cannot tell how heavy the tail is, so the extrapolated number is no more reliable than the historical one.", "shot_cap": "Original notebook figure: QQ plot of exceedances, tail survival function and fitted density.", "s3_h2": "Which assets fall together in a crisis", "s3_p3": "Correlation describes the whole distribution. In a crisis what matters is the chance that one asset has a very bad day when the other does. The chart shows tail dependence at the 95th percentile, divided by its value under independence (0.05).", "sort_tail": "Sort by tail dependence", "sort_corr": "Sort by correlation", "td_cap": "TLT and GLD have their worst days together 5.6 times as often as independence would predict. Rio Tinto and TLT manage only 0.36 times, the one pair that genuinely diversifies. The two orderings differ a lot: correlation alone would not find that pair.", "td_ind": "independent", "s4_h": "Stress tests: three kinds of question", "s4_p1": "Each kind of stress test answers a different question. A historical scenario replays a crisis that happened. A hypothetical one imagines a shock that has not. A reverse stress test fixes the loss first and works out the shock most likely to cause it.", "s4_h_hist": "Historical scenarios", "sc_covid": "COVID crash 2020 (24 trading days)", "sc_2022": "2022 drawdown (198 trading days)", "h_total": "Portfolio return", "h_worst": "Worst day", "h_mdd": "Max drawdown in window", "s4_h_hypo": "Hypothetical scenarios: set the shocks yourself", "hp_1": "Risk-off, crypto-led", "hp_2": "Inflation shock", "hp_3": "Correlated liquidation", "hp_custom": "Custom", "hypo_imp": "Equal-weight portfolio", "hypo_cap": "Each asset is 20% of the portfolio, so the portfolio impact is the average of the five shocks. Drag any slider to make your own scenario.", "s4_h_rev": "Reverse stress test: how extreme is a given loss", "rev_p": "Of all one-day shocks that would produce a loss L, the one with the smallest Mahalanobis distance under the estimated covariance matrix (the most likely one) is:", "rev_loss": "One-day portfolio loss", "rev_sig": "That is {s} daily standard deviations.", "rev_cap": "The shock scales with each asset's covariance with the portfolio, not just its own volatility. For a 10% one-day loss, the most likely path has Ether down about 27% and Tesla about 16%, with the other three assets down only 2% to 3% each.", "s5_h": "The recommendation to the risk committee", "s5_p1": "The brief asked for a recommendation, not a survey of methods. Ours was:", "s5_q": "Report Expected Shortfall, not Value at Risk. At 99%, use the historical estimate rather than the EVT one. Do not report any figure beyond 99.5% from this sample.", "s5_p2": "Each part rests on a diagnostic above. VaR is not subadditive: a portfolio's VaR can exceed the sum of its parts, so it cannot split a risk budget across holdings consistently, which is why the Basel market-risk framework moved to 97.5% ES. The EVT shape parameter is not identified in this sample. And beyond 99.5% we are close to the largest one-day loss in the sample (11.63%), where a historical estimate is just reporting the maximum.", "s5_h2": "Code excerpts", "code1": "Reverse stress test (from perform_stress_test)", "code2": "Generalised Pareto fit and tail measures (from analyze_tail_risk)", "code_note": "Only two excerpts are shown here. The full notebook, including the teammate's sections, is on GitHub.", "foot": "Data: Yahoo Finance and the Reserve Bank of Australia. Figures are outputs of the course notebook.", "pct_pts": "pp", "var_cap": "Values are one-day portfolio losses. The light bar is VaR (the loss not exceeded at that confidence level); the dark bar is ES (the average loss once VaR is exceeded).", "gh": "Full code on GitHub", "s1b_h": "Where the data came from, and what went wrong with it", "s1b_p": "The aim of data acquisition (A1) is to confirm, before computing anything, that the data are what they appear to be.", "b1": "<b>Sources.</b> Prices from Yahoo Finance (yfinance with auto_adjust=False, so both raw and adjusted closes come back); the exchange rate from AUDUSD=X; the risk-free rate from the RBA cash rate total return index in Table F1; and the RBA's official rate in Table F11.1 as a cross-check. Every download is cached, so the notebook reruns in full without a network.", "b2": "<b>The \"raw\" price is not raw.</b> Yahoo's unadjusted close already has splits taken out; only dividends are left in. The evidence: Tesla's adjusted-to-raw ratio is exactly 1.00, where a true as-traded price would give about 1/15. The notebook therefore rebuilds as-traded prices from the split history first; otherwise the first correction would measure dividends only.", "b3": "<b>How much dividends matter.</b> At the start of the sample, Rio Tinto's raw price overstates its adjusted price by 110.8% and TLT's by 38.0%. Gold, Tesla and Ether pay nothing, so their ratio is 1.", "b4": "<b>Two published exchange rates disagree.</b> Yahoo's AUD/USD close and the RBA's published rate (a WM/Reuters fix struck at one moment of the day) differ by 22.4 bp on average, so AUD returns quoted beyond two significant figures overstate their precision.", "b5": "<b>Return definitions.</b> Portfolio returns are weighted sums of simple returns; logs are taken only to aggregate over time. Weighting log returns understates the portfolio return by an amount that grows with dispersion, and the resulting wealth curve looks perfectly ordinary.", "b6": "<b>Self-checks on every run.</b> Eight assertions run each time: a monotonic index, no duplicate dates, no time zone, no non-positive prices, a flat adjustment ratio for gold, and so on. Problems fail loudly where they start, not three sections later.", "b7": "<b>An interface between the two halves.</b> A1 ends by freezing the objects handed to later sections: column order, index type, time zone and currency are fixed, and downstream sections only read them, never re-download or re-clean.", "email": "Email", "nav_home": "Home", "back": "Back to home"}}, PF = {"assets": ["TSLA", "RIO.AX", "TLT", "GLD", "ETH-USD"], "colors": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"], "wf": [[14.61, 36.29, 0.403, -67.33], [19.66, 32.68, 0.602, -64.6], [28.79, 39.83, 0.723, -64.44], [28.79, 39.83, 0.723, -64.44], [30.06, 41.11, 0.731, -62.29], [30.06, 41.11, 0.731, -62.29], [30.06, 41.11, 0.678, -62.29], [29.94, 41.02, 0.677, -62.29], [24.0, 41.02, 0.677, -62.29]], "var": {"95": {"hist": [2.5, 3.61], "norm": [2.6, 3.29], "t": [2.48, 3.56], "evt": [2.29, 3.38]}, "99": {"hist": [4.32, 5.49], "norm": [3.73, 4.29], "t": [4.29, 5.44], "evt": [4.0, 5.3]}, "99.5": {"hist": [4.92, 6.42], "norm": [4.14, 4.66], "t": [5.21, 6.71], "evt": [4.84, 6.23]}}, "td": [["TLT / GLD", 0.44, 0.279, 5.59], ["TSLA / ETH-USD", 0.246, 0.216, 4.32], ["TSLA / TLT", 0.061, 0.126, 2.52], ["RIO.AX / ETH-USD", 0.04, 0.099, 1.98], ["RIO.AX / GLD", -0.063, 0.09, 1.8], ["GLD / ETH-USD", 0.177, 0.09, 1.8], ["TSLA / GLD", 0.132, 0.081, 1.62], ["TSLA / RIO.AX", -0.007, 0.072, 1.44], ["TLT / ETH-USD", 0.061, 0.072, 1.44], ["RIO.AX / TLT", -0.188, 0.018, 0.36]], "hist": {"covid": {"total": -12.27, "worst": -12.54, "mdd": -25.03, "assets": [-40.98, -16.7, 33.26, 13.1, -44.18]}, "y2022": {"total": -19.04, "worst": -7.29, "mdd": -28.54, "assets": [-33.04, 6.26, -22.23, 2.96, -59.46]}}, "hypo": [[-35, -20, 4, 5, -50], [-25, -10, -15, -5, -30], [-25, -25, -25, -25, -25]], "rev10": [-16.24, -1.91, -1.69, -2.84, -27.32], "sig_per_pct": 0.6093};
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+function render() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = T[lang][el.dataset.i18n]);
+  document.getElementById("lang").textContent = lang === "zh" ? "English" : "中文";
+  if (T[lang].doc_title) document.title = T[lang].doc_title;
+  renderPage();
+}
+function glow() {
+  // soft light that follows the mouse; desktop pointers only
+  const g = document.createElement("div");
+  g.className = "glow"; g.setAttribute("aria-hidden", "true");
+  document.body.prepend(g);
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = 0, x = 0, y = 0;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => { g.style.setProperty("--x", x + "px"); g.style.setProperty("--y", y + "px"); g.classList.add("on"); raf = 0; });
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => g.classList.remove("on"));
+}
+function boot() {
+  glow();
+  document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
+  const links = [...document.querySelectorAll(".nav a")].filter(a => a.getAttribute("href").startsWith("#"));
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section[id], main h3[id]").forEach(s => obs.observe(s));
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(renderPage, 150); });
+  render();
+}
+
+function boxW(el) { const w = el.getBoundingClientRect().width; return Math.round(Math.max(300, Math.min(760, w || 760))); }
+function niceTicks(lo, hi, n) {
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) out.push(+t.toFixed(10));
+  return out;
+}
+// horizontal bars from a baseline; rows: {label, v, color, note}
+function hbars(id, rows, o) {
+  const el = document.getElementById(id), W = boxW(el), L = o.labelW || 90, R = 70, rh = o.rowH || 30, top = o.refLabel ? 20 : 6, H = top + rows.length * rh + 6;
+  const x = v => L + (Math.max(o.min, Math.min(o.max, v)) - o.min) / (o.max - o.min) * (W - L - R);
+  const base = x(o.ref !== undefined ? o.ref : 0);
+  let s = "";
+  if (o.ref !== undefined) s += `<line x1="${base}" x2="${base}" y1="${top - 4}" y2="${H - 4}" stroke="#555c61" stroke-dasharray="${o.refLabel ? "3 3" : "0"}"/>` + (o.refLabel ? `<text x="${base}" y="11" text-anchor="middle" font-size="11" fill="#7c858b">${o.refLabel}</text>` : "");
+  rows.forEach((r, i) => {
+    const y = top + i * rh, x1 = x(r.v), a = Math.min(base, x1), w = Math.max(1.5, Math.abs(x1 - base)), neg = r.v < (o.ref || 0);
+    s += `<text x="0" y="${y + rh / 2 + 4}" font-size="13" fill="#b4bbc0">${r.label}</text>`;
+    s += `<rect x="${a}" y="${y + rh * 0.22}" width="${w}" height="${rh * 0.56}" rx="3" fill="${r.color}"/>`;
+    const inside = neg && a - L < 58, tx = neg && !inside ? a - 6 : neg ? base + 6 : a + w + 6;
+    s += `<text x="${tx}" y="${y + rh / 2 + 4}" text-anchor="${neg && !inside ? "end" : "start"}" font-size="12" font-weight="600" fill="#f3f5f6">${o.fmt(r.v)}${r.note ? ` <tspan fill="#7c858b" font-weight="400">${r.note}</tspan>` : ""}</text>`;
+  });
+  el.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  el.innerHTML = s + `<desc>${rows.map(r => r.label + " " + o.fmt(r.v)).join("; ")}</desc>`;
+}
+
+const A = PF.assets, AC = PF.colors;
+let wfStep = 0, wfMetric = 2, confK = "99", tdBy = "tail", histK = "covid", hypoK = 0, shocks = PF.hypo[0].slice();
+const sgn = (x, d = 2) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+const MET = [["m_ret", v => v.toFixed(2) + "%", 1], ["m_vol", v => v.toFixed(2) + "%", 1], ["m_sharpe", v => v.toFixed(3), 0], ["m_mdd", v => v.toFixed(2) + "%", 1]];
+
+function segBtns(id, items, cur, onPick) {
+  const box = document.getElementById(id);
+  box.innerHTML = items.map((t, i) => `<button type="button" aria-pressed="${i === cur}" data-i="${i}">${t}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => onPick(+b.dataset.i));
+}
+function drawJobs() {
+  const k = ["TSLA", "RIO", "TLT", "GLD", "ETH"];
+  document.getElementById("jobs").innerHTML = `<tr><th>${T[lang].th_asset}</th><th style="text-align:left">${T[lang].th_job}</th></tr>` +
+    A.map((a, i) => `<tr><td><i style="background:${AC[i]}"></i>${a}</td><td>${T[lang]["a_" + k[i]]}</td></tr>`).join("");
+}
+function drawWF() {
+  segBtns("wfm", [2, 0, 1, 3].map(m => T[lang][MET[m][0]]), [2, 0, 1, 3].indexOf(wfMetric), i => { wfMetric = [2, 0, 1, 3][i]; drawWF(); });
+  const row = PF.wf[wfStep], prev = PF.wf[Math.max(0, wfStep - 1)];
+  document.getElementById("wfstats").innerHTML = [2, 0, 1, 3].map(m => {
+    const d = row[m] - prev[m], [key, f, pp] = MET[m];
+    const good = m === 1 ? d < 0 : d > 0, unit = pp ? " " + T[lang].pct_pts : "";
+    const delta = wfStep && Math.abs(d) > 1e-9 ? `<i class="${good ? "up" : "down"}">${sgn(d, m === 2 ? 3 : 2)}${unit}</i>` : `<i>&nbsp;</i>`;
+    return `<div>${T[lang][key]}<b>${f(row[m])}</b>${delta}</div>`;
+  }).join("");
+  const ys = PF.wf.map(r => r[wfMetric]);
+  const wc = document.getElementById("wfchart"), wW = boxW(wc); wc.setAttribute("viewBox", `0 0 ${wW} 230`);
+  wc.innerHTML = stepChart(ys, wfStep, MET[wfMetric][1], wW);
+  document.getElementById("wfwhy").innerHTML = `<b>${wfStep}. ${T[lang]["st" + wfStep]}</b> — ${T[lang]["why" + wfStep]}`;
+  document.getElementById("wfsteps").innerHTML = PF.wf.map((r, i) => {
+    const d = i ? r[2] - PF.wf[i - 1][2] : null;
+    return `<li><button type="button" class="${i === wfStep ? "cur" : i < wfStep ? "done" : ""}" data-i="${i}"><span class="k">${i}</span><span>${T[lang]["st" + i]}</span><span class="d">${d === null ? "0.403" : Math.abs(d) < 1e-9 ? "0" : sgn(d, 3)}</span></button></li>`;
+  }).join("");
+  document.querySelectorAll("#wfsteps button").forEach(b => b.onclick = () => { wfStep = +b.dataset.i; drawWF(); });
+  document.getElementById("wfprev").disabled = wfStep === 0;
+  document.getElementById("wfnext").disabled = wfStep === 8;
+}
+document.getElementById("wfprev").onclick = () => { wfStep = Math.max(0, wfStep - 1); drawWF(); };
+document.getElementById("wfnext").onclick = () => { wfStep = Math.min(8, wfStep + 1); drawWF(); };
+
+function stepChart(ys, cur, f, W) {
+  const H = 230, L = 52, R = 14, Tp = 16, B = 30;
+  let lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.18 || 1; lo -= pad; hi += pad;
+  const x = i => L + i * (W - L - R) / 8, y = v => Tp + (hi - v) / (hi - lo) * (H - Tp - B);
+  const ticks = niceTicks(lo, hi, 4);
+  let s = ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#1c1f21"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#7c858b">${f(t).replace(/\.?0+%$/, "%")}</text>`).join("");
+  const path = n => ys.slice(0, n + 1).map((v, i) => (i ? `H${(x(i - 1) + x(i)) / 2}V${y(v)}H${x(i)}` : `M${x(0)},${y(v)}`)).join("");
+  s += `<path d="${path(8)}" fill="none" stroke="#3a4044" stroke-width="2" stroke-dasharray="3 4"/>`;
+  s += `<path d="${path(cur)}" fill="none" stroke="#e6eaec" stroke-width="2"/>`;
+  ys.forEach((v, i) => {
+    s += `<g style="cursor:pointer" data-i="${i}"><rect x="${x(i) - 20}" y="${Tp}" width="40" height="${H - Tp - B}" fill="transparent"/>` +
+      `<circle cx="${x(i)}" cy="${y(v)}" r="${i === cur ? 6 : 4}" fill="${i <= cur ? "#e6eaec" : "#000"}" stroke="${i <= cur ? "#e6eaec" : "#555c61"}" stroke-width="2"/></g>` +
+      `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="${i === cur ? "#f3f5f6" : "#7c858b"}" font-weight="${i === cur ? 700 : 400}">${i}</text>`;
+  });
+  s += `<text x="${x(cur)}" y="${y(ys[cur]) - 12}" text-anchor="middle" font-size="13" font-weight="700" fill="#f3f5f6">${f(ys[cur])}</text>`;
+  setTimeout(() => document.querySelectorAll("#wfchart g[data-i]").forEach(g => g.onclick = () => { wfStep = +g.dataset.i; drawWF(); }));
+  return s;
+}
+function drawVar() {
+  const keys = ["95", "99", "99.5"];
+  segBtns("conf", keys.map(k => `${T[lang].conf} ${k}%`), keys.indexOf(confK), i => { confK = keys[i]; drawVar(); });
+  const v = PF.var[confK], max = 7;
+  document.getElementById("vartbl").innerHTML = `<tr><th>${T[lang].th_method}</th><th>VaR</th><th>ES</th><th style="width:38%"></th></tr>` +
+    ["hist", "norm", "t", "evt"].map(m => `<tr><td>${T[lang]["m_" + m]}</td><td>${v[m][0].toFixed(2)}%</td><td>${v[m][1].toFixed(2)}%</td>
+      <td style="text-align:left"><span class="vbar" style="width:${v[m][0] / max * 100}%;opacity:.45"></span><br><span class="vbar" style="width:${v[m][1] / max * 100}%"></span></td></tr>`).join("");
+}
+function drawTD() {
+  segBtns("tdsort", [T[lang].sort_tail, T[lang].sort_corr], tdBy === "tail" ? 0 : 1, i => { tdBy = i ? "corr" : "tail"; drawTD(); });
+  const rows = PF.td.slice().sort((a, b) => tdBy === "tail" ? b[3] - a[3] : b[1] - a[1]);
+  hbars("tdchart", rows.map(r => ({ label: r[0], v: r[3], note: `ρ ${r[1] >= 0 ? "+" : "−"}${Math.abs(r[1]).toFixed(2)}`, color: r[3] < 1 ? "#5fc48a" : "#d9e0e4" })),
+    { min: 0, max: 7, fmt: v => v.toFixed(2) + "×", ref: 1, refLabel: T[lang].td_ind, labelW: 132, rowH: 32 });
+}
+function drawHist() {
+  const keys = ["covid", "y2022"];
+  segBtns("hist", [T[lang].sc_covid, T[lang].sc_2022], keys.indexOf(histK), i => { histK = keys[i]; drawHist(); });
+  const h = PF.hist[histK];
+  document.getElementById("histstats").innerHTML = [["h_total", h.total], ["h_worst", h.worst], ["h_mdd", h.mdd]].map(([k, v]) => `<div>${T[lang][k]}<b>${sgn(v)}%</b></div>`).join("");
+  hbars("histchart", A.map((a, i) => ({ label: a, v: h.assets[i], color: AC[i] })), { min: -60, max: 40, fmt: v => sgn(v) + "%", ref: 0, labelW: 80, rowH: 30 });
+}
+function drawHypo() {
+  segBtns("hypo", [T[lang].hp_1, T[lang].hp_2, T[lang].hp_3, T[lang].hp_custom], hypoK, i => { if (i < 3) { hypoK = i; shocks = PF.hypo[i].slice(); } else hypoK = 3; drawHypo(); });
+  const box = document.getElementById("hyposl");
+  if (!box.children.length) {
+    box.innerHTML = A.map((a, i) => `<div class="ctl"><label for="hs${i}">${a}</label><input type="range" id="hs${i}" min="-60" max="40" step="1"><output id="hv${i}"></output></div>`).join("");
+    A.forEach((a, i) => document.getElementById("hs" + i).addEventListener("input", e => { shocks[i] = +e.target.value; hypoK = 3; drawHypo(); }));
+  }
+  A.forEach((a, i) => { document.getElementById("hs" + i).value = shocks[i]; const o = document.getElementById("hv" + i); o.textContent = sgn(shocks[i], 0) + "%"; o.style.color = AC[i]; });
+  const imp = shocks.reduce((s, x) => s + x, 0) / 5, el = document.getElementById("hypoimp");
+  el.textContent = sgn(imp, 1) + "%"; el.style.color = imp < 0 ? "#eb6263" : "#5fc48a";
+}
+function drawRev() {
+  const L = +document.getElementById("revL").value;
+  document.getElementById("revLv").textContent = "−" + L + "%";
+  hbars("revchart", A.map((a, i) => ({ label: a, v: PF.rev10[i] * L / 10, color: AC[i] })), { min: -85, max: 0, fmt: v => sgn(v, 1) + "%", ref: 0, labelW: 80, rowH: 30 });
+  document.getElementById("revsig").textContent = T[lang].rev_sig.replace("{s}", (PF.sig_per_pct * L).toFixed(1));
+}
+document.getElementById("revL").addEventListener("input", drawRev);
+function renderPage() { drawJobs(); drawWF(); drawVar(); drawTD(); drawHist(); drawHypo(); drawRev(); }
+boot();
+</script>
+</body>
+</html>

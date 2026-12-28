@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Due-diligence workpaper tool · Yunxu (Aiden) Zhang</title>
+<style>
+:root{
+  --bg:#000; --raise:rgba(255,255,255,.045); --raise2:rgba(255,255,255,.09); --line:#26292c;
+  --text:#b4bbc0; --head:#f3f5f6; --muted:#7c858b; --focus:#9fd6dc;
+  --c1:#2fa267; --c2:#52b371; --c3:#86c076; --c4:#dcbc3f; --c5:#e3922d; --c6:#dd6a3c; --c7:#cf4a3e;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#2b3a44;color:var(--head)}
+a{color:var(--head);text-decoration-color:#555c61;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--head)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.glow{transition:none}}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2}
+p{margin:0 0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(96,136,176,.17),transparent 72%)}
+.glow.on{opacity:1}
+.layout{position:relative;z-index:1}
+.layout>*{min-width:0}
+.layout{max-width:1320px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:88px}
+.side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+.side h1{font-size:44px;letter-spacing:-.02em}
+.side h1 a{text-decoration:none;color:inherit}
+.side .role{color:var(--head);font-size:18px;margin:12px 0 14px;font-weight:500}
+.side .blurb{color:var(--muted);max-width:30ch;margin:0}
+.nav{list-style:none;padding:0;margin:56px 0 0}
+.side.bare .nav{margin-top:0}
+.nav a{display:flex;align-items:center;gap:16px;padding:8px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.nav a .ln{display:block;width:32px;height:1px;background:var(--muted);transition:width .25s,background .25s}
+.nav a:hover,.nav a.on{color:var(--head)}
+.nav a:hover .ln,.nav a.on .ln{width:64px;background:var(--head)}
+.side .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.side .foot a{color:var(--text)}
+.lang{background:none;border:1px solid var(--line);color:var(--head);border-radius:999px;padding:4px 12px;font:600 13px var(--sans);cursor:pointer}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}
+  .side{position:static;height:auto;padding:56px 0 8px}
+  .nav{display:none}
+  .side .foot{margin-top:24px}
+}
+.main{padding:88px 0 96px;max-width:800px}
+section{margin-bottom:104px;scroll-margin-top:40px}
+.sec-h{font-size:14px;font-weight:700;color:var(--head);margin-bottom:24px}
+.cap{font-size:14px;color:var(--muted);margin:10px 2px 26px}
+.fig{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:26px}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.scale span{height:10px;border-radius:3px}
+.scale-n{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.btn{display:inline-block;background:transparent;cursor:pointer;font-family:var(--sans);line-height:1.4;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--head)}
+.btn.primary{background:var(--head);color:#000;border-color:var(--head)}
+.btn:hover{border-color:var(--head)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+
+.essay h2{font-size:34px;letter-spacing:-.01em;margin-bottom:10px;line-height:1.2}
+.essay .kicker{font-size:14px;color:var(--muted);margin-bottom:26px}
+.essay h3{font-size:22px;margin:64px 0 14px;scroll-margin-top:40px}
+.essay h4{font-size:16px;color:var(--head);margin:30px 0 8px}
+.essay p,.essay li{max-width:64ch}
+.essay ul{padding-left:20px}
+.essay li{margin-bottom:8px}
+.essay b{color:var(--head);font-weight:600}
+.back{font-size:14px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--head)}
+.note{border-left:2px solid var(--line);padding:2px 0 2px 16px;color:var(--muted);font-size:15px;margin:22px 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#000;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;color:var(--muted);font:600 13px var(--sans);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--raise2);color:var(--head)}
+.figrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.figrow .seg{margin-bottom:0}
+.ctl{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;font-size:14px;margin:10px 0}
+.ctl output{color:var(--head);font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:#e6eaec}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+.stats div{font-size:12px;color:var(--muted);line-height:1.4}
+.stats b{display:block;font-size:24px;color:var(--head);line-height:1.25;font-weight:700}
+.stats i{font-style:normal;font-size:12px;display:block;min-height:17px}
+.up{color:#5fc48a}.down{color:#eb6263}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.tbl th{font-weight:600;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{text-align:right;padding:8px 10px;border-bottom:1px solid #16181a}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td:first-child{color:var(--head)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .sum td{border-top:1px solid var(--line);font-weight:700;color:var(--head)}
+.tblwrap{overflow-x:auto}
+svg text{font-family:var(--sans)}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.tip{font-size:14px;color:var(--head);min-height:24px;margin-top:8px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
+.steps button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--muted);font:14px/1.5 var(--sans);cursor:pointer}
+.steps button:hover{background:var(--raise)}
+.steps button.done{color:var(--text)}
+.steps button.cur{background:var(--raise2);color:var(--head)}
+.steps button .k{font-weight:700}
+.steps button .d{font-variant-numeric:tabular-nums}
+.why{font-size:15px;color:var(--text);margin:16px 0 0;min-height:76px}
+.code{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.025)}
+.code .bar{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.code pre{margin:0;padding:16px;overflow:auto;max-height:460px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfd6da;tab-size:4}
+.code .c,.code .c1,.code .cm,.code .sd{color:#6f7a80;font-style:italic}
+.code .k,.code .kn,.code .kc,.code .ow,.code .kd{color:#9fd6dc}
+.code .s,.code .s1,.code .s2,.code .sa,.code .sb,.code .si{color:#d9c48f}
+.code .m,.code .mi,.code .mf{color:#e3a77a}
+.code .nf,.code .fm{color:#f3f5f6;font-weight:600}
+.code .nb,.code .bp{color:#b9c6f0}
+.shot{margin:22px 0 6px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.vid{margin:0 0 8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#02040b;aspect-ratio:1280/676}
+.vid video,.vid iframe{display:block;width:100%;height:100%;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.legend i.sq{width:10px;height:10px;border-radius:3px}
+.foot-note{font-size:13px;color:var(--muted);margin-top:64px}
+@media (max-width:640px){
+  .essay h2{font-size:28px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctl{grid-template-columns:96px 1fr 52px;gap:8px}
+  .fig{padding:18px 14px}
+  .tbl{font-size:12.5px}.tbl th,.tbl td{padding:7px 6px}
+}
+.eq{text-align:center;font-size:19px;color:var(--head);margin:18px 0 22px;font-family:"Times New Roman",Georgia,serif;max-width:none!important}
+.eq i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:1px solid var(--head);padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.fig + p{margin-top:24px}
+.tbl th{white-space:nowrap}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--raise);font-size:14px;position:relative}
+.flow b{display:block;color:var(--head);font-size:15px;margin-bottom:4px}
+.flow span{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);text-align:center;font-size:12px;line-height:20px;color:var(--head);margin-bottom:8px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.form label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.form input,.form select,.form textarea{width:100%;background:#000;border:1px solid var(--line);border-radius:8px;color:var(--head);font:14px/1.5 var(--sans);padding:7px 10px}
+.form textarea{min-height:96px;resize:vertical}
+.form .wide{grid-column:1/3}
+.tree{font-size:14px;margin-top:6px}
+.tree details{border-bottom:1px solid #16181a;padding:7px 0}
+.tree summary{cursor:pointer;color:var(--head);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin:7px 10px 0 2px;flex:none;transition:transform .15s}
+.tree details[open] summary::before{transform:rotate(45deg)}
+.tree summary span:first-of-type{flex:1}
+.tree summary small{color:var(--muted);font-weight:400}
+.tree .in{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:8px 0 4px 20px;color:var(--text)}
+.tree .in h5{margin:0 0 4px;font-size:12px;color:var(--muted);font-weight:600}
+.tree .in ul{margin:0;padding-left:16px}
+.tree .in li{margin:2px 0;max-width:none}
+.mx{border-collapse:separate;border-spacing:3px;font-size:12.5px;min-width:100%}
+.mx th{font-weight:600;color:var(--muted);text-align:center;vertical-align:bottom;padding:4px 2px;line-height:1.3;min-width:58px}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:#0b0c0d;z-index:1;min-width:150px;padding-right:10px}
+.mx td:first-child b{display:block;color:var(--head);font-weight:600}
+.mx td:first-child small{color:var(--muted)}
+.mx button{width:100%;height:30px;border-radius:6px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--muted);font:600 11px var(--sans)}
+.mx button.clear{background:rgba(95,196,138,.18);border-color:rgba(95,196,138,.55);color:#9fe0b9}
+.mx button.found{background:rgba(235,98,99,.2);border-color:rgba(235,98,99,.6);color:#f4a3a3}
+.mx .na{height:30px;border-radius:6px;background:repeating-linear-gradient(135deg,#121415 0 5px,#0b0c0d 5px 10px)}
+.mxwrap{overflow-x:auto;margin:6px -6px 0;padding:0 6px}
+.pbar{height:6px;background:#1c1f21;border-radius:3px;overflow:hidden;margin:10px 0 6px;display:flex}
+.pbar i{display:block;height:100%;transition:width .3s}
+.concl{max-width:none!important;font-size:15px;line-height:1.85;color:var(--head);background:#000;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+code{font-size:.92em;color:#d9c48f}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.tree .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="side bare">
+    <nav><ul class="nav">
+      <li><a href="../index.html#projects"><span class="ln"></span><span data-i18n="nav_home"></span></a></li>
+      <li><a href="#s1"><span class="ln"></span><span data-i18n="nav_s1"></span></a></li>
+      <li><a href="#s2"><span class="ln"></span><span data-i18n="nav_s2"></span></a></li>
+      <li><a href="#s3"><span class="ln"></span><span data-i18n="nav_s3"></span></a></li>
+      <li><a href="#s4"><span class="ln"></span><span data-i18n="nav_s4"></span></a></li>
+      <li><a href="#s5"><span class="ln"></span><span data-i18n="nav_s5"></span></a></li>
+      <li><a href="#s6"><span class="ln"></span><span data-i18n="nav_s6"></span></a></li>
+    </ul></nav>
+    <div class="foot">
+      <a href="mailto:Aidenzzz2024@outlook.com" data-i18n="email"></a>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </header>
+
+  <main class="main essay">
+    <a class="back" href="../index.html#projects" data-i18n="back"></a>
+    <h2 data-i18n="title"></h2>
+    <div class="kicker" data-i18n="kicker"></div>
+    <section id="s1" style="margin:0">
+      <p data-i18n="intro1"></p>
+      <p data-i18n="intro2"></p>
+      <div class="flow">
+        <div><span>1</span><b data-i18n="flow1_t"></b><div data-i18n="flow1_d"></div></div>
+        <div><span>2</span><b data-i18n="flow2_t"></b><div data-i18n="flow2_d"></div></div>
+        <div><span>3</span><b data-i18n="flow3_t"></b><div data-i18n="flow3_d"></div></div>
+        <div><span>4</span><b data-i18n="flow4_t"></b><div data-i18n="flow4_d"></div></div>
+      </div>
+      <p class="note" data-i18n="note_fict"></p>
+    </section>
+
+    <h3 id="s2" data-i18n="s2_h"></h3>
+    <p data-i18n="s2_p"></p>
+    <div class="fig">
+      <div class="form">
+        <div class="wide"><label for="f_name" data-i18n="f_name"></label><input id="f_name"></div>
+        <div><label for="f_product" data-i18n="f_product"></label><select id="f_product"></select></div>
+        <div><label for="f_issuer" data-i18n="f_issuer"></label><input id="f_issuer"></div>
+        <div><label for="f_controller" data-i18n="f_controller"></label><input id="f_controller"></div>
+        <div><label for="f_actual" data-i18n="f_actual"></label><input id="f_actual"></div>
+        <div class="wide"><label for="f_guarantor" data-i18n="f_guarantor"></label><input id="f_guarantor"></div>
+        <div><label for="f_subsidiary" data-i18n="f_subsidiary"></label><textarea id="f_subsidiary"></textarea></div>
+        <div><label for="f_officer" data-i18n="f_officer"></label><textarea id="f_officer"></textarea></div>
+      </div>
+      <div class="acts"><button class="btn" id="reset" type="button" data-i18n="f_reset"></button></div>
+    </div>
+
+    <h3 id="s3" data-i18n="s3_h"></h3>
+    <p data-i18n="s3_p"></p>
+    <div class="fig">
+      <div class="tip" id="treesum" style="margin:0 0 6px"></div>
+      <div class="tree" id="tree"></div>
+      <div class="acts"><button class="btn" id="dlzip" type="button" data-i18n="dl_zip"></button></div>
+    </div>
+
+    <h3 id="s4" data-i18n="s4_h"></h3>
+    <p data-i18n="s4_p"></p>
+    <div class="fig">
+      <div class="figrow">
+        <div class="acts" style="margin:0"><button class="btn primary" id="sim" type="button" data-i18n="sim"></button><button class="btn" id="clr" type="button" data-i18n="clear_all"></button></div>
+        <div class="legend" id="mxlg"></div>
+      </div>
+      <div class="pbar" id="pbar"></div>
+      <div class="tip" id="prog" style="margin:0 0 10px" aria-live="polite"></div>
+      <div class="mxwrap"><table class="mx" id="mx"></table></div>
+      <div class="acts"><button class="btn" id="dlxlsx" type="button" data-i18n="dl_xlsx"></button></div>
+    </div>
+
+    <h3 id="s5" data-i18n="s5_h"></h3>
+    <p data-i18n="s5_p"></p>
+    <div class="fig">
+      <p class="concl" id="concl" lang="zh-CN"></p>
+      <div class="acts"><button class="btn" id="copy" type="button" data-i18n="copy"></button></div>
+    </div>
+
+    <h3 id="s6" data-i18n="s6_h"></h3>
+    <ul><li data-i18n="d1"></li><li data-i18n="d2"></li><li data-i18n="d3"></li><li data-i18n="d4"></li><li data-i18n="d5"></li></ul>
+    <div class="code"><div class="bar"><span data-i18n="code1"></span><span>Python</span></div><pre><span class="c1"># templates.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">applies</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Does this source need to be checked for an entity in this role?"""</span>
+    <span class="k">if</span> <span class="n">ROLES</span><span class="p">[</span><span class="n">role</span><span class="p">][</span><span class="s2">"kind"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">source</span><span class="p">[</span><span class="s2">"applies"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="s2">"roles"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">source</span> <span class="ow">or</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">source</span><span class="p">[</span><span class="s2">"roles"</span><span class="p">]</span>
+
+
+<span class="c1"># core.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conclusion</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draft wording for the due-diligence report. Pending items are flagged, never assumed clear."""</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">}</span>
+    <span class="n">used</span> <span class="o">=</span> <span class="p">[</span><span class="n">src</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"zh"</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)]</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role_label</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'roles'</span><span class="p">])</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">ROLES</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"role"</span><span class="p">]][</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"org"</span><span class="p">))</span>
+    <span class="n">people</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">ROLES</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"role"</span><span class="p">]][</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"person"</span><span class="p">))</span>
+    <span class="n">date</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">as_of</span><span class="o">.</span><span class="n">year</span><span class="si">}</span><span class="s2"> 年 </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">as_of</span><span class="o">.</span><span class="n">month</span><span class="si">}</span><span class="s2"> 月 </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">as_of</span><span class="o">.</span><span class="n">day</span><span class="si">}</span><span class="s2"> 日"</span>
+    <span class="n">who</span> <span class="o">=</span> <span class="s2">"、"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"，以及</span><span class="si">{</span><span class="s1">'、'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">people</span><span class="p">)</span><span class="si">}</span><span class="s2">等 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">people</span><span class="p">)</span><span class="si">}</span><span class="s2"> 名自然人"</span> <span class="k">if</span> <span class="n">people</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"found"</span><span class="p">]</span>
+    <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"pending"</span><span class="p">]</span>
+
+    <span class="n">head</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"主承销商查询了</span><span class="si">{</span><span class="s1">'、'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">used</span><span class="p">)</span><span class="si">}</span><span class="s2">等渠道，核查对象包括</span><span class="si">{</span><span class="n">who</span><span class="si">}</span><span class="s2">。"</span>
+    <span class="k">if</span> <span class="n">pending</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">head</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"截至 </span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2">，尚有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span><span class="si">}</span><span class="s2"> 项查询未完成，"</span>
+                       <span class="s2">"核查结论待全部查询完成并复核后出具。"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">head</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"经核查，截至 </span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2">，上述主体不存在被列入失信被执行人名单、重大税收违法失信主体名单、"</span>
+                       <span class="s2">"经营异常名录或证券期货市场失信记录等情形，亦未发现对本期债券发行构成实质性障碍的重大违法违规记录。"</span><span class="p">)</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role_label</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'roles'</span><span class="p">])</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">在</span><span class="si">{</span><span class="n">src</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]][</span><span class="s1">'zh'</span><span class="p">]</span><span class="si">}</span><span class="s2">存在记录"</span>
+             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"（</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'note'</span><span class="p">]</span><span class="si">}</span><span class="s2">）"</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"note"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">found</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">head</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"经核查，截至 </span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2">，除以下事项外，上述主体未发现被列入失信或违法违规名单的情形："</span> <span class="o">+</span> <span class="s2">"；"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+                   <span class="o">+</span> <span class="s2">"。【待补充：上述事项的说明文件，以及结合事项性质、金额和整改情况对本期发行影响的分析】"</span><span class="p">)</span></pre></div>
+    <div class="acts"><a class="btn" href="https://github.com/Aiden-Zhang-private/ddkit" data-i18n="gh"></a></div>
+    <p class="foot-note" data-i18n="foot"></p>
+  </main>
+</div>
+<script>
+const T = {"zh": {"doc_title": "尽调底稿小工具 · 张云旭", "nav_s1": "要解决的问题", "nav_s2": "配置项目", "nav_s3": "底稿目录", "nav_s4": "诚信核查", "nav_s5": "结论草稿", "nav_s6": "设计与代码", "title": "债券尽调底稿与诚信核查小工具", "kicker": "实习工具的公开重写版 · Python · openpyxl", "intro1": "债券项目的尽职调查有两件繁琐但不能出错的事：按固定结构建好工作底稿目录，以及对每个相关主体逐一做诚信核查。以下面这个虚构项目为例：一家发行人，加上控股股东、实际控制人、担保人、两家重要子公司和五名董监高，要在八个渠道上查询，合计 55 项，每一项都要截图、存档，并写进尽调报告。", "intro2": "这个工具的原型写于海通证券债券融资部实习期间，原代码没有保留。这里是按同样思路重写的公开版本：Python 命令行工具负责生成目录和 Excel 记录表、读回结果并起草结论；本页用浏览器重现同样的逻辑，可以直接操作。", "note_fict": "页面中的公司和人名均为虚构，“模拟一轮查询”给出的结果也是随机生成的。", "flow1_t": "配置", "flow1_d": "一个 YAML 文件写明项目名称、产品类型和各个核查主体", "flow2_t": "生成", "flow2_d": "建好底稿文件夹，写出《底稿索引》和《诚信核查记录表》两个 Excel", "flow3_t": "核查", "flow3_d": "核查人员在浏览器中查询、截图，在记录表里选结果", "flow4_t": "汇总", "flow4_d": "读回记录表，统计结果，起草尽调报告中的诚信核查段落", "s2_h": "第一步：配置项目", "s2_p": "改动下面任何一项，后面的目录、核查矩阵和结论都会跟着变。比如取消担保人，“增信措施”一章会消失，后面的章节自动重新编号；把实际控制人也加进董监高名单，他只会被核查一次。", "f_name": "项目名称", "f_product": "产品类型", "f_issuer": "发行人", "f_controller": "控股股东", "f_actual": "实际控制人", "f_guarantor": "担保人（可留空）", "f_subsidiary": "重要子公司（每行一个）", "f_officer": "董监高（每行一个）", "f_reset": "恢复示例", "s3_h": "第二步：底稿目录", "s3_p": "目录参照公司债尽调的常见章节组织。每个章节下有子文件夹，并列出应收集的文件，这些文件同时写进《底稿索引》，带“未收集 / 已收集 / 已复核”下拉框，进度表用 COUNTIF 公式统计。诚信核查截图按主体各建一个文件夹。", "tree_sum": "{s} 个章节、{f} 个文件夹、{d} 份应收集文件", "dl_zip": "下载目录结构（.zip）", "s4_h": "第三步：诚信核查矩阵", "s4_p": "每一行是一个核查主体，每一列是一个核查渠道。灰色格子表示该渠道不适用：自然人不查企业信用信息公示系统和税务渠道，人民银行征信报告只针对发行人和担保人，环保与安全生产处罚只查发行人和子公司。点击格子可以切换结果；点“模拟一轮查询”可以看到填好后的样子。", "sim": "模拟一轮查询", "clear_all": "全部清空", "dl_xlsx": "下载诚信核查记录表（.xlsx）", "legend_pending": "待查", "legend_clear": "无异常", "legend_found": "有记录", "legend_na": "不适用", "prog": "已完成 {done} / {total} 项，其中有记录 {found} 项", "col_entity": "主体", "s5_h": "第四步：结论草稿", "s5_p": "工具根据记录表起草尽调报告里的诚信核查段落。规则偏保守：只要还有待查项，就只写“尚有 N 项未完成”；有记录的事项逐条列出，并留出需要补充说明和影响分析的位置，不会自动写成“无重大影响”。", "copy": "复制", "copied": "已复制", "found_note": "（模拟记录）", "s6_h": "设计取舍", "d1": "<b>规则写在一个文件里。</b>底稿目录、主体身份、核查渠道以及“哪个渠道适用于哪类主体”都在 <code>templates.py</code> 中定义。不同团队的目录习惯不同，只需改这一处；本页的演示读取的也是同一份数据。", "d2": "<b>Excel 只用下拉框和公式，不用宏。</b>记录表和索引可以直接发给项目组和质控，不会被邮件或安全策略拦截。", "d3": "<b>不做自动登录和验证码破解。</b>这些官方网站大多有验证码，使用条款也限制自动化访问。工具负责查询以外的部分：查什么、结果记在哪、截图叫什么名字存在哪个文件夹、结论怎么写。", "d4": "<b>一人多职只查一次。</b>实际控制人兼任董事长很常见，按姓名去重并合并身份，避免重复查询和重复截图。", "d5": "<b>用测试锁住规则。</b>六个测试覆盖可选章节和重新编号、渠道适用规则、一人多职、待查项不会被写成无异常，以及 Excel 写出再读回的完整流程。", "code1": "渠道适用规则与结论起草（节选自 templates.py 和 core.py）", "gh": "在 GitHub 上查看完整代码", "foot": "页面中的主体均为虚构。各核查渠道的名称和网址仅用于说明工具的结构。", "email": "邮箱", "nav_home": "首页", "back": "返回首页"}, "en": {"doc_title": "Due-diligence workpaper tool · Yunxu (Aiden) Zhang", "nav_s1": "The problem", "nav_s2": "Set up a project", "nav_s3": "Folder tree", "nav_s4": "Integrity checks", "nav_s5": "Draft conclusion", "nav_s6": "Design and code", "title": "A due-diligence tool for bond working papers and integrity checks", "kicker": "Public rewrite of an internship tool · Python · openpyxl", "intro1": "Due diligence on a Chinese bond deal involves two tedious tasks that must not go wrong: building the working-paper folders in a fixed structure, and running integrity checks on every relevant party. Take the fictional deal below: one issuer plus its controlling shareholder, ultimate controller, guarantor, two major subsidiaries and five directors and senior managers, checked on eight public registers. That is 55 queries, each to be screenshotted, filed and written up in the due-diligence report.", "intro2": "The original tool was written during an internship in Haitong Securities' bond financing department; that code was not kept. This is a public rewrite on the same lines: a Python command-line tool generates the folders and two Excel logs, reads the results back and drafts the conclusion, and this page reproduces the same logic in the browser so it can be tried directly.", "note_fict": "All companies and people on this page are fictional, and the results from \"Simulate a round of checks\" are random.", "flow1_t": "Configure", "flow1_d": "One YAML file names the deal, the product type and each party to be checked", "flow2_t": "Generate", "flow2_d": "Creates the folder tree and two Excel files: a workpaper index and an integrity-check log", "flow3_t": "Check", "flow3_d": "Analysts run each query in a browser, save a screenshot and pick a result in the log", "flow4_t": "Summarise", "flow4_d": "Reads the log back, counts results and drafts the integrity-check paragraph of the report", "s2_h": "Step 1: set up the project", "s2_p": "Change anything below and the folders, check matrix and conclusion all follow. Remove the guarantor and the credit-enhancement chapter disappears, with later chapters renumbered; add the ultimate controller to the director list and he is still checked only once.", "f_name": "Deal name", "f_product": "Product", "f_issuer": "Issuer", "f_controller": "Controlling shareholder", "f_actual": "Ultimate controller", "f_guarantor": "Guarantor (optional)", "f_subsidiary": "Major subsidiaries (one per line)", "f_officer": "Directors and senior managers (one per line)", "f_reset": "Restore example", "s3_h": "Step 2: the folder tree", "s3_p": "Folders follow the usual chapters of corporate-bond due diligence (kept in Chinese, as used in practice). Each chapter has sub-folders and a list of documents to collect. The same list goes into the workpaper index with a Not collected / Collected / Reviewed drop-down and a progress sheet built with COUNTIF. Each checked party gets its own screenshot folder.", "tree_sum": "{s} chapters, {f} folders, {d} documents to collect", "dl_zip": "Download the folder tree (.zip)", "s4_h": "Step 3: the integrity-check matrix", "s4_p": "Each row is a party and each column a register. Grey cells do not apply: individuals are not checked on the enterprise credit system or the tax register, the central-bank credit report covers only the issuer and guarantor, and environmental and safety penalties only the issuer and subsidiaries. Click a cell to change its result, or simulate a round of checks to see a completed matrix.", "sim": "Simulate a round of checks", "clear_all": "Clear all", "dl_xlsx": "Download the check log (.xlsx)", "legend_pending": "Pending", "legend_clear": "Clear", "legend_found": "Record found", "legend_na": "N/A", "prog": "{done} of {total} checks done, {found} with a record", "col_entity": "Party", "s5_h": "Step 4: the draft conclusion", "s5_p": "The tool drafts the integrity-check paragraph of the due-diligence report (in Chinese, as filed). The rules are conservative: while any check is pending it says only that N checks are outstanding; records found are listed one by one, with a placeholder for the explanation and impact analysis, never an automatic \"no material impact\".", "copy": "Copy", "copied": "Copied", "found_note": "(simulated record)", "s6_h": "Design choices", "d1": "<b>The rules live in one file.</b> Folder chapters, roles, registers and which register applies to which party are all defined in <code>templates.py</code>. Teams with different folder habits change that one place; this page's demo reads the same data.", "d2": "<b>Excel files use drop-downs and formulas only, no macros.</b> The log and index can go straight to the deal team and quality control without being blocked by email or security policies.", "d3": "<b>No automated logins or CAPTCHA solving.</b> Most of these official registers use CAPTCHAs and restrict automated access. The tool handles everything around the query: what to check, where the result goes, what the screenshot is called and which folder it belongs in, and how the conclusion reads.", "d4": "<b>One person, one check.</b> An ultimate controller who also chairs the board is common; names are de-duplicated and roles merged, so nothing is queried or screenshotted twice.", "d5": "<b>Tests pin the rules down.</b> Six tests cover optional chapters and renumbering, register rules, people with several roles, pending items never reported as clear, and a full write-and-read-back of the Excel log.", "code1": "Register rules and the drafted conclusion (from templates.py and core.py)", "gh": "Full code on GitHub", "foot": "All parties on this page are fictional. Register names and addresses are shown only to illustrate the tool's structure.", "email": "Email", "nav_home": "Home", "back": "Back to home"}}, K = {"products": {"public_corp_bond": {"zh": "公司债券（公开发行）", "en": "Corporate bond (public offering)", "venue": "exchange"}, "private_corp_bond": {"zh": "公司债券（非公开发行）", "en": "Corporate bond (private placement)", "venue": "exchange"}, "mtn": {"zh": "中期票据 / 短期融资券", "en": "Medium-term note / commercial paper", "venue": "nafmii"}}, "folders": [["01 立项与项目管理", ["立项申请与审批", "项目组与分工", "尽调计划与进度"], ["立项申请表", "项目组成员名单", "尽职调查计划"], null], ["02 发行人基本情况", ["营业执照与章程", "历史沿革", "验资与出资"], ["营业执照（含历次变更）", "现行公司章程", "工商登记档案", "历次增资及股权变动文件"], null], ["03 股权结构与实际控制人", ["股权结构图", "控股股东资料", "实际控制人认定"], ["股权结构图（穿透至最终控制人）", "控股股东营业执照与财务报表", "实际控制人认定依据"], null], ["04 公司治理与内部控制", ["三会文件", "内部控制制度", "组织架构"], ["近三年股东会、董事会、监事会决议", "主要内部控制制度", "组织架构图"], null], ["05 董事、监事及高级管理人员", ["任职文件", "简历与声明"], ["董监高名单及任职文件", "董监高简历", "董监高声明与承诺"], null], ["06 业务与经营", ["主营业务", "行业资料", "主要客户与供应商", "经营资质"], ["主营业务构成", "行业研究资料", "前五大客户及供应商明细", "经营资质证书"], null], ["07 财务与会计", ["审计报告", "财务报表与附注", "科目明细", "关联交易"], ["近三年及一期审计报告", "主要科目明细表", "关联方及关联交易明细"], null], ["08 信用与合规核查", ["诚信核查截图", "征信报告", "行政处罚", "诉讼与仲裁"], ["诚信核查记录表", "企业信用报告（人民银行征信）", "行政处罚核查结果", "重大诉讼仲裁清单"], null], ["09 对外担保与受限资产", ["对外担保", "受限资产"], ["对外担保明细", "受限资产明细及证明文件"], null], ["10 有息债务与偿债能力", ["有息债务", "银行授信", "已发行债券"], ["有息债务明细（按期限）", "银行授信情况", "存续债券明细"], null], ["11 募集资金运用", ["用途与测算", "专项账户"], ["募集资金用途说明", "募集资金专项账户安排"], null], ["12 增信措施", ["担保人资料", "担保文件"], ["担保人营业执照与财务报表", "担保函 / 担保协议", "担保人内部决议"], "has_guarantor"], ["13 中介机构", ["评级", "会计师", "律师"], ["信用评级报告", "会计师事务所资质", "法律意见书"], null], ["14 内核与申报", ["内核", "申报文件", "反馈回复"], ["内核申请与意见回复", "申报文件清单", "监管反馈意见回复"], null]], "roles": {"issuer": {"zh": "发行人", "en": "Issuer", "kind": "org"}, "controller": {"zh": "控股股东", "en": "Controlling shareholder", "kind": "org"}, "actual": {"zh": "实际控制人", "en": "Ultimate controller", "kind": "person"}, "guarantor": {"zh": "担保人", "en": "Guarantor", "kind": "org"}, "subsidiary": {"zh": "重要子公司", "en": "Major subsidiary", "kind": "org"}, "officer": {"zh": "董监高", "en": "Director / senior manager", "kind": "person"}}, "sources": [{"id": "creditchina", "zh": "信用中国", "en": "Credit China", "url": "https://www.creditchina.gov.cn", "what_zh": "严重失信主体名单、行政处罚", "what_en": "serious dishonesty lists, administrative penalties", "applies": ["org", "person"], "mode": "batch"}, {"id": "zxgk", "zh": "中国执行信息公开网", "en": "China Enforcement Information", "url": "http://zxgk.court.gov.cn", "what_zh": "被执行人、失信被执行人、限制消费", "what_en": "judgment debtors, dishonest debtors, consumption limits", "applies": ["org", "person"], "mode": "batch"}, {"id": "gsxt", "zh": "国家企业信用信息公示系统", "en": "National Enterprise Credit Information", "url": "https://www.gsxt.gov.cn", "what_zh": "经营异常名录、严重违法失信名单", "what_en": "abnormal operations list, serious violations list", "applies": ["org"], "mode": "batch"}, {"id": "wenshu", "zh": "中国裁判文书网", "en": "China Judgments Online", "url": "https://wenshu.court.gov.cn", "what_zh": "涉诉裁判文书", "what_en": "court judgments", "applies": ["org", "person"], "mode": "batch"}, {"id": "csrc", "zh": "证券期货市场失信记录查询平台", "en": "CSRC securities and futures dishonesty records", "url": "https://neris.csrc.gov.cn/shixinchaxun/", "what_zh": "证券期货市场违法失信记录", "what_en": "securities and futures violations", "applies": ["org", "person"], "mode": "batch"}, {"id": "tax", "zh": "重大税收违法失信主体信息", "en": "Major tax violations (State Taxation Administration)", "url": "https://www.chinatax.gov.cn", "what_zh": "重大税收违法失信案件", "what_en": "major tax violation cases", "applies": ["org"], "mode": "batch"}, {"id": "envsafe", "zh": "环保与安全生产主管部门", "en": "Environmental and work-safety regulators", "url": "", "what_zh": "环境保护、安全生产行政处罚", "what_en": "environmental and work-safety penalties", "applies": ["org"], "roles": ["issuer", "subsidiary"], "mode": "batch"}, {"id": "pbc", "zh": "企业信用报告（人民银行征信）", "en": "Credit report (PBOC Credit Reference Center)", "url": "", "what_zh": "信贷违约、欠息、关注类贷款", "what_en": "loan defaults, overdue interest, special-mention loans", "applies": ["org"], "roles": ["issuer", "guarantor"], "mode": "manual"}], "status": {"pending": {"zh": "待查", "en": "Pending"}, "clear": {"zh": "无异常", "en": "Clear"}, "found": {"zh": "有记录", "en": "Record found"}, "na": {"zh": "不适用", "en": "N/A"}}};
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+function render() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = T[lang][el.dataset.i18n]);
+  document.getElementById("lang").textContent = lang === "zh" ? "English" : "中文";
+  if (T[lang].doc_title) document.title = T[lang].doc_title;
+  renderPage();
+}
+function glow() {
+  // soft light that follows the mouse; desktop pointers only
+  const g = document.createElement("div");
+  g.className = "glow"; g.setAttribute("aria-hidden", "true");
+  document.body.prepend(g);
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = 0, x = 0, y = 0;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => { g.style.setProperty("--x", x + "px"); g.style.setProperty("--y", y + "px"); g.classList.add("on"); raf = 0; });
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => g.classList.remove("on"));
+}
+function boot() {
+  glow();
+  document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
+  const links = [...document.querySelectorAll(".nav a")].filter(a => a.getAttribute("href").startsWith("#"));
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section[id], main h3[id]").forEach(s => obs.observe(s));
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(renderPage, 150); });
+  render();
+}
+
+const ORDER = ["issuer", "controller", "actual", "guarantor", "subsidiary", "officer"];
+const DEMO = {
+  name: "青禾示范实业有限公司 2027 年面向专业投资者公开发行公司债券", product: "public_corp_bond",
+  issuer: "青禾示范实业有限公司", controller: "青禾控股集团有限公司", actual: "林知远", guarantor: "青禾融资担保有限公司",
+  subsidiary: "青禾新材料有限公司\n青禾供应链管理有限公司", officer: "林知远\n周若溪\n陈立言\n许明川\n孙一禾"
+};
+const AS_OF = new Date(2027, 0, 15);
+const F = ["name", "product", "issuer", "controller", "actual", "guarantor", "subsidiary", "officer"];
+let status = {};          // "name|source" -> clear | found ; missing = pending
+const SRC = Object.fromEntries(K.sources.map(s => [s.id, s]));
+
+function cfg() {
+  const c = {}; F.forEach(k => c[k] = document.getElementById("f_" + k).value.trim());
+  c.ent = {};
+  ORDER.forEach(r => c.ent[r] = (c[r] || "").split(/\n/).map(s => s.trim()).filter(Boolean));
+  return c;
+}
+function folderPlan(c) {
+  const out = K.folders.filter(f => !f[3] || (f[3] === "has_guarantor" && c.ent.guarantor.length)).map(f => ({ title: f[0], subs: f[1], docs: f[2] }));
+  out.forEach((f, i) => f.title = String(i + 1).padStart(2, "0") + " " + f.title.split(" ").slice(1).join(" "));
+  return out;
+}
+function entities(c) {
+  const m = new Map();
+  ORDER.forEach(r => c.ent[r].forEach(n => { if (!m.has(n)) m.set(n, []); m.get(n).push(r); }));
+  return [...m.entries()];
+}
+const roleLabel = (roles, lg = "zh") => roles.map(r => K.roles[r][lg]).join(lg === "zh" ? "、" : ", ");
+const applies = (s, role) => s.applies.includes(K.roles[role].kind) && (!s.roles || s.roles.includes(role));
+function rows(c) {
+  const out = []; let n = 0;
+  entities(c).forEach(([name, roles]) => K.sources.forEach(s => {
+    if (!roles.some(r => applies(s, r))) return;
+    n++; out.push({ no: n, name, roles, source: s.id, status: status[name + "|" + s.id] || "pending", note: status[name + "|" + s.id + "|note"] || "" });
+  }));
+  return out;
+}
+function conclusion(c, rs) {
+  const used = [...new Set(rs.map(r => r.source))].map(i => SRC[i].zh);
+  const orgs = [...new Set(rs.filter(r => K.roles[r.roles[0]].kind === "org").map(r => roleLabel(r.roles) + r.name))];
+  const people = [...new Set(rs.filter(r => K.roles[r.roles[0]].kind === "person").map(r => r.name))];
+  const date = `${AS_OF.getFullYear()} 年 ${AS_OF.getMonth() + 1} 月 ${AS_OF.getDate()} 日`;
+  const who = orgs.join("、") + (people.length ? `，以及${people.join("、")}等 ${people.length} 名自然人` : "");
+  const found = rs.filter(r => r.status === "found"), pending = rs.filter(r => r.status === "pending");
+  const head = `主承销商查询了${used.join("、")}等渠道，核查对象包括${who}。`;
+  if (pending.length) return head + `截至 ${date}，尚有 ${pending.length} 项查询未完成，核查结论待全部查询完成并复核后出具。`;
+  if (!found.length) return head + `经核查，截至 ${date}，上述主体不存在被列入失信被执行人名单、重大税收违法失信主体名单、经营异常名录或证券期货市场失信记录等情形，亦未发现对本期债券发行构成实质性障碍的重大违法违规记录。`;
+  const lines = found.map(r => `${roleLabel(r.roles)}${r.name}在${SRC[r.source].zh}存在记录` + (r.note ? `（${r.note}）` : ""));
+  return head + `经核查，截至 ${date}，除以下事项外，上述主体未发现被列入失信或违法违规名单的情形：${lines.join("；")}。【待补充：上述事项的说明文件，以及结合事项性质、金额和整改情况对本期发行影响的分析】`;
+}
+
+function drawTree(c) {
+  const plan = folderPlan(c), ents = entities(c);
+  let folders = 0, docs = 0;
+  document.getElementById("tree").innerHTML = plan.map((f, i) => {
+    folders += 1 + f.subs.length; docs += f.docs.length;
+    const shots = f.title.includes("信用与合规核查") ? `<div><h5>诚信核查截图 /</h5><ul>${ents.map(([n, r]) => `<li>${roleLabel(r)}_${n}</li>`).join("")}</ul></div>` : "";
+    if (shots) folders += ents.length;
+    return `<details${i === 7 ? " open" : ""}><summary><span>${f.title}</span><small>${f.subs.length} / ${f.docs.length}</small></summary>
+      <div class="in"><div><h5>${lang === "zh" ? "子文件夹" : "Sub-folders"}</h5><ul>${f.subs.map(s => `<li>${s}</li>`).join("")}</ul></div>
+      <div><h5>${lang === "zh" ? "应收集文件" : "Documents to collect"}</h5><ul>${f.docs.map(s => `<li>${s}</li>`).join("")}</ul></div>${shots}</div></details>`;
+  }).join("");
+  document.getElementById("treesum").textContent = T[lang].tree_sum.replace("{s}", plan.length).replace("{f}", folders).replace("{d}", docs);
+}
+function drawMatrix(c) {
+  const ents = entities(c), rs = rows(c), byKey = Object.fromEntries(rs.map(r => [r.name + "|" + r.source, r]));
+  const lg = lang;
+  let h = `<tr><th>${T[lg].col_entity}</th>${K.sources.map(s => `<th title="${s[lg === "zh" ? "what_zh" : "what_en"]}">${s[lg]}</th>`).join("")}</tr>`;
+  h += ents.map(([name, roles]) => `<tr><td><b>${name}</b><small>${roleLabel(roles, lg)}</small></td>` + K.sources.map(s => {
+    const r = byKey[name + "|" + s.id];
+    if (!r) return `<td><div class="na" aria-label="${T[lg].legend_na}"></div></td>`;
+    const st = r.status, lab = T[lg]["legend_" + st];
+    return `<td><button type="button" class="${st === "pending" ? "" : st}" data-k="${name}|${s.id}" aria-label="${name} ${s[lg]}: ${lab}">${st === "pending" ? "·" : lab}</button></td>`;
+  }).join("") + `</tr>`).join("");
+  document.getElementById("mx").innerHTML = h;
+  document.querySelectorAll("#mx button").forEach(b => b.onclick = () => {
+    const k = b.dataset.k, cur = status[k] || "pending", nx = { pending: "clear", clear: "found", found: "pending" }[cur];
+    if (nx === "pending") delete status[k]; else status[k] = nx;
+    delete status[k + "|note"]; update();
+  });
+  const done = rs.filter(r => r.status !== "pending").length, found = rs.filter(r => r.status === "found").length;
+  document.getElementById("prog").textContent = T[lg].prog.replace("{done}", done).replace("{total}", rs.length).replace("{found}", found);
+  document.getElementById("pbar").innerHTML = `<i style="width:${(done - found) / rs.length * 100}%;background:#5fc48a"></i><i style="width:${found / rs.length * 100}%;background:#eb6263"></i>`;
+  document.getElementById("mxlg").innerHTML = ["pending", "clear", "found", "na"].map(k => `<span><i class="sq" style="background:${{ pending: "transparent;border:1px solid #555c61", clear: "#5fc48a", found: "#eb6263", na: "#2a2f33" }[k]}"></i>${T[lg]["legend_" + k]}</span>`).join("");
+  document.getElementById("concl").textContent = conclusion(c, rs);
+}
+function update() { const c = cfg(); drawTree(c); drawMatrix(c); }
+
+function fillForm(d) {
+  const sel = document.getElementById("f_product");
+  sel.innerHTML = Object.entries(K.products).map(([k, v]) => `<option value="${k}">${v[lang]}</option>`).join("");
+  F.forEach(k => document.getElementById("f_" + k).value = d[k]);
+}
+F.forEach(k => document.getElementById("f_" + k).addEventListener("input", update));
+document.getElementById("reset").onclick = () => { fillForm(DEMO); status = {}; update(); };
+document.getElementById("sim").onclick = () => {
+  status = {};
+  const rs = rows(cfg()), pool = rs.filter(r => ["envsafe", "wenshu", "creditchina"].includes(r.source) && K.roles[r.roles[0]].kind === "org");
+  rs.forEach(r => status[r.name + "|" + r.source] = "clear");
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pick) {
+    status[pick.name + "|" + pick.source] = "found";
+    status[pick.name + "|" + pick.source + "|note"] = { envsafe: "2025 年环保行政处罚，罚款 3 万元，已整改", wenshu: "2024 年买卖合同纠纷，涉案 120 万元，已结案", creditchina: "2025 年消防行政处罚，罚款 1 万元，已缴纳" }[pick.source] + "，模拟数据";
+  }
+  update();
+};
+document.getElementById("clr").onclick = () => { status = {}; update(); };
+document.getElementById("copy").onclick = e => {
+  navigator.clipboard && navigator.clipboard.writeText(document.getElementById("concl").textContent).then(() => { e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1500); });
+};
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const safe = s => s.replace(/[\\/:*?"<>|]/g, "_").trim();
+document.getElementById("dlzip").onclick = async () => {
+  if (!window.JSZip) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+  const c = cfg(), zip = new JSZip(), base = zip.folder(safe(c.name || "项目"));
+  folderPlan(c).forEach(f => {
+    const d = base.folder(f.title); f.subs.forEach(s => d.folder(s));
+    d.file("应收集文件.txt", f.docs.join("\r\n"));
+    if (f.title.includes("信用与合规核查")) entities(c).forEach(([n, r]) => d.folder("诚信核查截图").folder(safe(roleLabel(r) + "_" + n)));
+  });
+  save(await zip.generateAsync({ type: "blob" }), safe(c.name || "项目") + ".zip");
+};
+document.getElementById("dlxlsx").onclick = async () => {
+  if (!window.XLSX) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+  const c = cfg(), rs = rows(c);
+  const data = [["序号", "主体", "身份", "核查渠道", "核查内容", "网址", "查询方式", "结果", "记录说明", "截图文件名", "查询日期", "核查人"]].concat(
+    rs.map(r => { const s = SRC[r.source]; return [r.no, r.name, roleLabel(r.roles), s.zh, s.what_zh, s.url, s.mode === "batch" ? "批量打开并截图" : "线下获取", K.status[r.status].zh, r.note, `${String(r.no).padStart(3, "0")}_${safe(r.name)}_${s.id}.png`, "", ""]; }));
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws["!cols"] = [6, 26, 14, 26, 30, 32, 14, 10, 30, 34, 12, 10].map(w => ({ wch: w }));
+  const n = data.length, labels = Object.values(K.status).map(v => v.zh), seen = [...new Map(rs.map(r => [r.name, roleLabel(r.roles)])).entries()];
+  const sm = XLSX.utils.aoa_to_sheet([["主体", "身份", ...labels]]);
+  seen.forEach(([name, lab], i) => {
+    const row = i + 2;
+    XLSX.utils.sheet_add_aoa(sm, [[name, lab]], { origin: `A${row}` });
+    labels.forEach((l, j) => sm[XLSX.utils.encode_cell({ r: row - 1, c: 2 + j })] = { t: "n", f: `COUNTIFS(核查记录!$B$2:$B$${n},$A${row},核查记录!$H$2:$H$${n},"${l}")` });
+  });
+  sm["!ref"] = `A1:${XLSX.utils.encode_col(1 + labels.length)}${seen.length + 1}`;
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "核查记录"); XLSX.utils.book_append_sheet(wb, sm, "汇总");
+  XLSX.writeFile(wb, "诚信核查记录表.xlsx");
+};
+function renderPage() {
+  const vals = {}; F.forEach(k => vals[k] = document.getElementById("f_" + k).value);
+  fillForm(vals.issuer ? vals : DEMO); update();
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yunxu (Aiden) Zhang</title>
+<style>
+:root{
+  --bg:#000; --raise:rgba(255,255,255,.045); --raise2:rgba(255,255,255,.09); --line:#26292c;
+  --text:#b4bbc0; --head:#f3f5f6; --muted:#7c858b; --focus:#9fd6dc;
+  --c1:#2fa267; --c2:#52b371; --c3:#86c076; --c4:#dcbc3f; --c5:#e3922d; --c6:#dd6a3c; --c7:#cf4a3e;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#2b3a44;color:var(--head)}
+a{color:var(--head);text-decoration-color:#555c61;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--head)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.glow{transition:none}}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.2}
+p{margin:0 0 18px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(96,136,176,.17),transparent 72%)}
+.glow.on{opacity:1}
+.layout{position:relative;z-index:1}
+.layout>*{min-width:0}
+.layout{max-width:1320px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:88px}
+.side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+.side h1{font-size:44px;letter-spacing:-.02em}
+.side h1 a{text-decoration:none;color:inherit}
+.side .role{color:var(--head);font-size:18px;margin:12px 0 14px;font-weight:500}
+.side .blurb{color:var(--muted);max-width:30ch;margin:0}
+.nav{list-style:none;padding:0;margin:56px 0 0}
+.side.bare .nav{margin-top:0}
+.nav a{display:flex;align-items:center;gap:16px;padding:8px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.nav a .ln{display:block;width:32px;height:1px;background:var(--muted);transition:width .25s,background .25s}
+.nav a:hover,.nav a.on{color:var(--head)}
+.nav a:hover .ln,.nav a.on .ln{width:64px;background:var(--head)}
+.side .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.side .foot a{color:var(--text)}
+.lang{background:none;border:1px solid var(--line);color:var(--head);border-radius:999px;padding:4px 12px;font:600 13px var(--sans);cursor:pointer}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}
+  .side{position:static;height:auto;padding:56px 0 8px}
+  .nav{display:none}
+  .side .foot{margin-top:24px}
+}
+.main{padding:88px 0 96px;max-width:800px}
+section{margin-bottom:104px;scroll-margin-top:40px}
+.sec-h{font-size:14px;font-weight:700;color:var(--head);margin-bottom:24px}
+.cap{font-size:14px;color:var(--muted);margin:10px 2px 26px}
+.fig{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:26px}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.scale span{height:10px;border-radius:3px}
+.scale-n{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.btn{display:inline-block;background:transparent;cursor:pointer;font-family:var(--sans);line-height:1.4;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--head)}
+.btn.primary{background:var(--head);color:#000;border-color:var(--head)}
+.btn:hover{border-color:var(--head)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+
+.intro p{font-size:19px;color:var(--text)}
+.intro p:first-child{font-size:24px;line-height:1.5;color:var(--head)}
+.feat{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:28px}
+.feat h2{font-size:26px;margin-bottom:12px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 26px}
+.nums b{display:block;font-size:22px;color:var(--head)}
+.nums span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+.track{position:relative;height:50px}
+.pin{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:12px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.pin b{display:block;color:var(--head);font-size:13px}
+.pin:after{content:"";display:block;width:2px;height:12px;background:var(--head);margin:3px auto 0}
+.feat .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media (max-width:640px){.nums{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px;margin:0 -20px;border-radius:12px;transition:background .2s}
+.item:hover{background:var(--raise)}
+.item .when{font-size:13px;color:var(--muted);padding-top:4px}
+.item h3{font-size:17px;margin-bottom:2px}
+.item .sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+.item p{font-size:15px;margin:0 0 8px}
+.item ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.item li{margin-bottom:6px}
+.item li b{color:var(--head);font-weight:600}
+.item.link{position:relative}
+.item.link h3 a{color:inherit;text-decoration:none}
+.item.link h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.item.link:hover h3 a{color:#fff}
+.item .more{display:inline-block;font-size:14px;font-weight:600;color:var(--head);margin-top:4px}
+.item .more::after{content:"";display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-left:9px;vertical-align:1px;transition:transform .2s}
+.item.link:hover .more::after{transform:translateX(3px) rotate(45deg)}
+.item .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:4px}
+@media (max-width:640px){.item{grid-template-columns:1fr;gap:4px}}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:10px}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;position:relative;background:var(--raise);border:1px dashed var(--line);display:flex;align-items:flex-end}
+.gallery figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:relative;font-size:12px;color:var(--muted);padding:10px 12px}
+.gallery .g1{grid-column:span 4;grid-row:span 3}.gallery .g2{grid-column:span 2;grid-row:span 2}.gallery .g3{grid-column:span 2;grid-row:span 1}
+.gallery .g4{grid-column:span 3;grid-row:span 2}.gallery .g5{grid-column:span 3;grid-row:span 2}
+@media (max-width:640px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:110px}.gallery figure{grid-column:span 1!important;grid-row:span 1!important}.gallery .g1{grid-column:span 2!important;grid-row:span 2!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="side">
+    <h1><a href="index.html" data-i18n="h1_name"></a></h1>
+    <div class="role" data-i18n="side_role"></div>
+    <p class="blurb" data-i18n="side_blurb"></p>
+    <nav><ul class="nav">
+      <li><a href="#about"><span class="ln"></span><span data-i18n="nav_about"></span></a></li>
+      <li><a href="#project"><span class="ln"></span><span data-i18n="nav_project"></span></a></li>
+      <li><a href="#experience"><span class="ln"></span><span data-i18n="nav_exp"></span></a></li>
+      <li><a href="#projects"><span class="ln"></span><span data-i18n="nav_projects"></span></a></li>
+      <li><a href="#photos"><span class="ln"></span><span data-i18n="nav_photos"></span></a></li>
+    </ul></nav>
+    <div class="foot">
+      <a href="cv/Yunxu_Zhang_Resume.pdf" data-i18n="cv_en"></a>
+      <a href="cv/Yunxu_Zhang_Resume_CN.pdf" data-i18n="cv_zh"></a>
+      <a href="https://github.com/Aiden-Zhang-private">GitHub</a>
+      <a href="mailto:Aidenzzz2024@outlook.com" data-i18n="email"></a>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="about" class="intro">
+      <p data-i18n="about_0"></p>
+      <p data-i18n="about_1"></p>
+      <p data-i18n="about_2"></p>
+    </section>
+
+    <section id="project">
+      <div class="sec-h" data-i18n="feat_label"></div>
+      <div class="feat">
+        <h2 data-i18n="feat_title"></h2>
+        <p data-i18n="feat_lead"></p>
+        <div class="nums">
+          <div><b>0.85 vs 0.77</b><span data-i18n="n1"></span></div>
+          <div><b>≈ 0.03 AUC</b><span data-i18n="n2"></span></div>
+          <div><b>11% → 57%</b><span data-i18n="n3"></span></div>
+        </div>
+        <div class="track" id="pins"></div>
+        <div class="scale" id="scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="scale-n"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+        <p class="cap" style="margin-bottom:0" data-i18n="feat_cap"></p>
+        <div class="acts">
+          <a class="btn primary" href="project.html" data-i18n="feat_cta"></a>
+          <a class="btn" href="https://github.com/Aiden-Zhang-private/credit-risk-scorecard" data-i18n="feat_code"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-h" data-i18n="exp_title"></div>
+      <div class="item"><div class="when">2023.05 – 2023.08</div><div>
+        <h3 data-i18n="exp1_t"></h3><div class="sub" data-i18n="exp1_r"></div>
+        <ul><li data-i18n="e1a"></li><li data-i18n="e1b"></li><li data-i18n="e1c"></li></ul>
+      </div></div>
+      <div class="item"><div class="when">2022.08 – 2023.03</div><div>
+        <h3 data-i18n="exp2_t"></h3><div class="sub" data-i18n="exp2_r"></div>
+        <p data-i18n="e2p"></p>
+        <ul><li data-i18n="e2a"></li><li data-i18n="e2b"></li><li data-i18n="e2c"></li><li data-i18n="e2d"></li></ul>
+      </div></div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-h" data-i18n="proj_title"></div>
+      <div class="item link"><div class="when" data-i18n="p1_k"></div><div><h3><a href="projects/attention.html" data-i18n="p1_t"></a></h3><div class="sub" data-i18n="p1_s"></div><p data-i18n="p1_d"></p><span class="more" data-i18n="p_more"></span></div></div>
+      <div class="item link"><div class="when" data-i18n="p2_k"></div><div><h3><a href="projects/portfolio.html" data-i18n="p2_t"></a></h3><div class="sub" data-i18n="p2_s"></div><p data-i18n="p2_d"></p><span class="more" data-i18n="p_more"></span></div></div>
+      <div class="item link"><div class="when" data-i18n="p3_k"></div><div><h3><a href="projects/ddkit.html" data-i18n="p3_t"></a></h3><div class="sub" data-i18n="p3_s"></div><p data-i18n="p3_d"></p><span class="more" data-i18n="p_more"></span></div></div>
+      <div class="item link"><div class="when" data-i18n="p4_k"></div><div><h3><a href="projects/xmas.html" data-i18n="p4_t"></a></h3><div class="sub" data-i18n="p4_s"></div><p data-i18n="p4_d"></p><span class="more" data-i18n="p_more"></span></div></div>
+    </section>
+
+    <section id="photos">
+      <div class="sec-h" data-i18n="ph_title"></div>
+      <p data-i18n="ph_intro"></p>
+      <div class="gallery" id="gallery"></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:56px" data-i18n="foot"></p>
+    </section>
+  </main>
+</div>
+<script>
+const MODEL = {"model": "Corporate credit scorecard (US listed firms, trained on fiscal years 2011-2018)", "scaling": {"factor": 28.85390081777927, "offset": 487.1228762045055, "a": -0.09054325044209222, "b": 0.9975804174716535}, "grades": [{"grade": 1, "label": "Minimal", "light": "Green", "pd_upper": 0.001, "score_from": 684.2741914702359}, {"grade": 2, "label": "Very low", "light": "Green", "pd_upper": 0.0025, "score_from": 657.728042239962}, {"grade": 3, "label": "Low", "light": "Green", "pd_upper": 0.005, "score_from": 637.6069512862651}, {"grade": 4, "label": "Moderate", "light": "Amber", "pd_upper": 0.01, "score_from": 617.4127296912395}, {"grade": 5, "label": "Elevated", "light": "Amber", "pd_upper": 0.025, "score_from": 590.4684477530759}, {"grade": 6, "label": "High", "light": "Red", "pd_upper": 0.1, "score_from": 548.0562836734808}, {"grade": 7, "label": "Very high", "light": "Red", "pd_upper": 1.0, "score_from": null}], "variables": [{"name": "tl_ta", "format": "pct0", "edges": [null, 0.41588075223788223, 0.5388523570844488, 0.6151005238819427, 0.8013957667832751, 0.8906072771821725, 1.0422026814918535, 1.5459689050029597, null], "points": [118, 110, 108, 106, 97, 94, 92, 91], "points_missing": null, "best_points": 118, "bad_rate": [0.00152, 0.00462, 0.00533, 0.00746, 0.02132, 0.03092, 0.04158, 0.04584]}, {"name": "mve_tl", "format": "x2", "edges": [null, 0.14363731267508834, 0.2947494634933883, 0.4408604304598692, 0.5845235747394062, 1.1002333986281985, 2.170972539012826, null], "points": [70, 77, 96, 96, 104, 121, 125], "points_missing": null, "best_points": 125, "bad_rate": [0.06077, 0.04158, 0.01493, 0.01493, 0.00995, 0.00373, 0.00308]}, {"name": "roa", "format": "pct1", "edges": [null, -1.3392043414228414, -0.3214397245134672, -0.209898491713024, -0.033433458701240995, 0.0079840896828405, null], "points": [79, 85, 87, 89, 110, 146], "points_missing": null, "best_points": 146, "bad_rate": [0.02985, 0.02274, 0.02026, 0.01884, 0.00746, 0.00149]}, {"name": "d_tl_ta", "format": "delta2", "edges": [null, 0.014219745044186632, 0.04718696525621443, 0.08879031251599727, 0.19814025773978025, null], "points": [111, 109, 103, 96, 89], "points_missing": 103, "best_points": 111, "bad_rate": [0.00439, 0.00522, 0.01044, 0.02154, 0.04569]}, {"name": "ltd_ta", "format": "pct0", "edges": [null, 0.3492569754075668, 0.48519413595223093, null], "points": [108, 106, 87], "points_missing": 110, "best_points": 110, "bad_rate": [0.00714, 0.00793, 0.0407]}, {"name": "gross_margin", "format": "pct0", "edges": [null, 0.12041861595751856, 0.299522580633997, null], "points": [95, 104, 112], "points_missing": 98, "best_points": 112, "bad_rate": [0.01681, 0.00975, 0.00595]}]}, FIRMS = [{"key": "red", "values": {"tl_ta": 1.567, "mve_tl": 0.2633, "roa": -0.6407, "d_tl_ta": 0.8595, "ltd_ta": 0.8181, "gross_margin": 0.0414}}, {"key": "amber", "values": {"tl_ta": 0.7352, "mve_tl": 0.2169, "roa": -0.0501, "d_tl_ta": -0.1033, "ltd_ta": 0.1903, "gross_margin": 0.7109}}, {"key": "green", "values": {"tl_ta": 0.4739, "mve_tl": 2.6242, "roa": 0.039, "d_tl_ta": -0.0099, "ltd_ta": 0.3184, "gross_margin": 0.2674}}], T = {"en": {"cv_en": "CV (English)", "cv_zh": "CV (Chinese)", "email": "Email", "exp_title": "Experience", "exp1_t": "Haitong Securities (now Guotai Haitong Securities), Shanghai", "exp1_r": "Intern, Bond Financing Department, bond business line", "exp2_t": "Haitong Securities (now Guotai Haitong Securities), Shanghai", "exp2_r": "Intern, Bond Financing Department, equity business line", "about_1": "Before completing my Master of Finance (FinTech) at UTS in Sydney, I studied Investment in China and spent two internships in the Bond Financing Department at Haitong Securities in Shanghai. Working across bond issuances and a STAR Market IPO showed me how institutional credit decisions are actually made—from financial verification and working papers to issuer risk screening—and pushed me to build Python workflows for both modelling and due diligence.", "about_2": "I work in English and Mandarin. Away from the desk, I look for quiet places in nature and call strategies as an in-game leader in Counter-Strike 2.", "light_Green": "Green", "light_Amber": "Amber", "light_Red": "Red", "g1": "Minimal", "g2": "Very low", "g3": "Low", "g4": "Moderate", "g5": "Elevated", "g6": "High", "g7": "Very high", "h1_name": "Yunxu (Aiden) Zhang", "side_role": "Master of Finance (FinTech), University of Technology Sydney", "side_blurb": "Credit risk modelling, validation, and financial automation in Python.", "nav_project": "Credit-risk project", "nav_exp": "Experience", "nav_course": "Coursework", "nav_about": "About", "essay_title": "What does an explainable credit model cost?", "essay_intro1": "When a bank lends to a company, someone has to judge how risky that company is. Most banks still do it with a scorecard: a table of points that anyone can read and check. Machine learning ranks companies more accurately, but it cannot say why.", "essay_intro2": "This project builds both on US listed companies, fiscal years 2011–2024, with data taken directly from SEC filings, to measure what the readable version costs. First, here is how the scorecard works, one step at a time.", "s1_h": "1. What the bank sees", "s1_p1": "Start with one firm in one year. The scorecard looks at six numbers taken from its accounts and its share price. Pick one of three real firms below. All three come from fiscal 2022–2024, years the model never saw while it was being built.", "s1_cap": "The white tick on each line marks a typical firm that did not default. The dot is the firm you picked.", "s1_p2": "Switch between the firms. The red one sits on the wrong side of the typical firm on almost every line, the green one on the right side. But how far is “wrong”, and which line matters most?", "s2_h": "2. Turn each number into points", "s2_p1": "The scorecard answers with bins. Take market value of equity divided by total liabilities: how many dollars the shares are worth for every dollar the firm owes. Sort the 18,757 training firm-years by this number, cut them into seven groups, and a clear pattern appears.", "s2_cap": "Bar height: share of firms in each group that defaulted within a year. Under each bar: the points that group earns.", "s2_p2": "Firms whose shares were worth less than 14 cents per dollar of debt defaulted about 6% of the time, roughly six times the average. Above $2.17, only about 1 in 320 did. Each group earns points according to how much safer it is, and the default rate is only allowed to move one way (two middle groups tie, so they earn the same points): more equity cushion, more points. Drag the slider to move the firm along.", "s2_live": "{value} puts the firm in group {bin} of {n}, worth {pts} points. In this group, {rate} of firms defaulted within a year.", "s3_h": "3. Add up the points", "s3_p1": "Every one of the six numbers goes through its own groups in the same way, and the points simply add up: no hidden interactions, nothing a credit officer could not check with a calculator. Drag any number below and watch the total.", "s3_cap": "Each bar runs from that number's worst group (empty) to its best group (full). The figure on the right is the points earned. Values outside a slider's range are kept until you move that slider.", "s3_p2": "The total converts into a one-year probability of default (PD), and the PD into one of seven grades. Grades 1–3 are green, 4–5 amber, 6–7 red. Change the firm in step 1, or drag the slider in step 2, and the grade follows.", "s3_total": "Total score", "s3_pd": "One-year PD", "s3_grade": "Grade", "pts": "points", "group": "group", "f_red": "Red firm, FY2022", "f_amber": "Amber firm, FY2023", "f_green": "Green firm, FY2024", "v_mve_tl": "Market value of equity / liabilities", "v_d_tl_ta": "Change in liabilities / assets", "typical": "typical", "foot": "Not indexed by search engines. Hosted on GitHub Pages.", "nav_projects": "Other projects", "nav_photos": "Outside work", "nav_home": "Home", "about_0": "I work on quantitative credit risk, turning financial statements and messy market data into explainable models and practical tools.", "feat_label": "Featured project", "feat_title": "What does an explainable credit model cost?", "feat_lead": "Banks rate borrowers with scorecards that anyone can read; machine learning ranks them better but cannot say why. The project builds both on SEC filings of US listed companies, fiscal years 2011–2024, and checks them the way a bank's model validation team would.", "n1": "Test AUC of the scorecard vs. the classic Altman Z-score", "n2": "Accuracy given up against XGBoost, none of it due to the scorecard's simple form", "n3": "Share of firms flagged red, and the share of next-year defaults among them", "feat_cap": "Three real US firms from fiscal 2022–2024, rated by the scorecard. Grade 1 is the safest, 7 the riskiest.", "feat_cta": "Try the interactive walkthrough", "feat_code": "Code on GitHub", "e1a": "<b>Broker bond issuances.</b> Supported multi-round filings of Haitong Securities' and Huaxin Securities' small public bonds and Everbright Securities' subordinated bonds and short-term commercial paper across the full deal lifecycle: initiation; internal review (drafted due-diligence reports, compliance opinions and review applications); submission (compiled filing packages with the lead bankers); regulatory feedback (drafted response letters); issuance; and post-issuance management (payment and interest reminders, annual trustee reports, use-of-proceeds checks, credit-risk screening).", "e1b": "<b>Exchange and NAFMII products.</b> Worked end to end on Haitong UniTrust Financial Leasing's medium-term notes and short-term commercial paper: drafted the initial and follow-on prospectuses, led due diligence and the full set of working papers, and helped answer internal-review and quality-control comments.", "e1c": "<b>Data analysis and automation.</b> Assessed issuers' financing positions with Wind data; compiled legal disclosures and upstream and downstream information into due-diligence papers; supported issuer risk screening and Haitong's internal credit ratings; built Python tools that automated integrity checks and working-paper folder set-up.", "e2p": "Sponsor and underwriter for a lithium-battery copper-foil manufacturer's STAR Market IPO, involved from due diligence through filing, regulatory inquiries and financial verification.", "e2a": "<b>Due diligence.</b> Prepared working papers for every section of the prospectus; ran the pre-filing confirmation letters (drafting, dispatch, receipt, tracking log, address checks); reviewed employee rosters, social-insurance and housing-fund contributions and bank statements to flag compliance and internal-control risks.", "e2b": "<b>Filing documents.</b> Drafted and revised, over several rounds, the prospectus, the sponsor's working report and the Special Statement on Compliance with STAR Market Positioning Requirements, keeping the disclosures complete and consistent.", "e2c": "<b>Quality-control review and regulatory inquiries.</b> Answered the pre-review questions on key customers and suppliers; contributed to the first-round inquiry responses on customer structure, going-concern ability and R&amp;D expense allocation, gathering supporting evidence for the working papers.", "e2d": "<b>Financial verification.</b> Selected vouchers and performed voucher and walkthrough tests for the sales and procurement cycles; followed confirmation letters through dispatch, collection and discrepancy follow-up, and filed them as standardised working papers.", "proj_title": "Other projects", "p1_k": "Course project", "p1_t": "Cross-asset attention Transformer for portfolio construction", "p1_s": "AI-powered Investment and Risk Management, UTS", "p1_d": "An individual course proposal: add a cross-asset attention mechanism (from Kelly, Kuznetsov, Malamud and Xu's 2025 work on AI asset-pricing models) to a pension fund's existing linear stock-selection model, so each stock's weight also reflects the stocks it is linked to. Without access to CRSP stock data, the project tests the mechanism and the validation process on 50 simulated markets: where information really does flow between linked stocks, the net Sharpe ratio rises from 0.99 to 1.75; where it does not, the model does not beat the baseline.", "p2_k": "Group project", "p2_t": "Five-asset portfolio: construction, tail risk and stress tests", "p2_s": "AI-powered Investment and Risk Management, UTS", "p2_d": "An equal-weight portfolio of Tesla, Rio Tinto, long-dated US Treasuries, gold and Ether, measured in Australian dollars. Starting from downloaded prices, eight data and convention problems are fixed one at a time, taking the Sharpe ratio from 0.403 to 0.677. VaR and ES are then estimated four ways, with historical, hypothetical and reverse stress tests and a clear recommendation to a risk committee. A two-person assignment; the detail page covers the data, correction and tail-risk parts.", "p3_k": "Internship tool", "p3_t": "Python tools for due-diligence paperwork", "p3_s": "Haitong Securities, bond business line", "p3_d": "A bond deal needs integrity checks on the issuer, guarantor, controlling shareholder, directors and senior managers, with working papers filed in a fixed structure. Tools for automating the checks and generating the folder tree were written during the internship; this version rebuilds them around a fictional company to show the full workflow.", "p4_k": "Side project", "p4_t": "A 3D Christmas tree in the browser", "p4_s": "Three.js, Cloudflare Workers", "p4_d": "A small side project, made to be shared with a link.", "p4_link": "Open the live tree", "ph_title": "Outside work", "ph_intro": "I like quiet places in nature, ideally reached early in the morning. A few from the road.", "ph_slot": "Photo to come", "back": "Back to home", "reset": "Reset", "demo_fine": "Trained on fiscal years 2011–2018, with PDs calibrated to the 2011–2020 average. An illustration of the model, not a credit decision.", "p_more": "See how it works", "p3_soon": "Demo in progress", "v_tl_ta": "Total liabilities / total assets", "v_roa": "Return on assets (net income / assets)", "v_ltd_ta": "Long-term debt / total assets", "v_gross_margin": "Gross margin", "nav_s4": "Against machine learning", "nav_s5": "Cut-off", "nav_s6": "Two explanations", "nav_s7": "LLM memo", "s4_h": "4. Against machine learning: how big is the gap?", "s4_p1": "A scorecard has to be judged against other models on years it never saw. Below: the test years 2021–2024, 11,393 firm-years with 153 defaults. To read the cumulative accuracy profile (CAP): the x-axis is the share of firms put on a watch list, riskiest first; the y-axis is the share of defaulters already on it. Higher and further left is better; a random list follows the diagonal.", "s4_p2": "XGBoost on all variables beats the scorecard by about 0.03 AUC, a real gap (95% CI +0.018 to +0.047). On the same six variables, though, XGBoost is slightly behind the scorecard. The whole gap comes from more variables, not from a more complex model.", "m_scorecard": "Scorecard (6 variables)", "m_xgb6": "XGBoost (same 6 variables)", "m_xgball": "XGBoost (20 ratios + industry)", "m_altman": "Altman Z-score (1968 weights)", "ax_cap_x": "Share of firms on the watch list", "ax_cap_y": "Defaulters caught", "ax_roc_x": "False-positive rate", "ax_roc_y": "True-positive rate", "s5_h": "5. Draw a cut-off", "s5_p1": "In practice a bank draws a line: firms scoring below it go on the watch list. Drag the line and see, for the test years, how many firms get flagged, how many defaulters are caught, how many flags are false alarms, and how many defaulters XGBoost would catch with the same number of flags.", "cut": "Cut-off score", "c_flag": "Firms flagged", "c_caught": "Defaulters caught", "c_false": "False alarms", "c_xgb": "XGBoost, same number of flags", "c_grade": "First flagged grade (below {c}): {g}", "c_of": "{p} of all", "c_prec": "{p} of flagged firms default", "s5_cap": "With the grades as they are, red (grades 6–7) flags 10.8% of firms and catches 57% of defaulters; amber and red together flag 35% and catch 88%. A higher line catches more defaulters and raises more false alarms: that trade-off is a business decision, and the model's job is to put numbers on it.", "s6_h": "6. One firm, two explanations", "s6_p1": "The scorecard's reasons are a points table printed in advance; XGBoost's have to be worked out afterwards with SHAP. Pick a firm. On the left, the points it lost on each scorecard variable; on the right, how far SHAP says each variable pushed XGBoost towards default (positive) or away from it (negative).", "x_left": "Scorecard: points lost per variable", "x_right": "XGBoost: SHAP contribution (log-odds)", "x_rest": "All other variables", "x_pdsc": "Scorecard PD", "x_pdx": "XGBoost PD", "x_reveal": "Reveal what happened next", "x_def": "Filed for bankruptcy within the year", "x_nodef": "Did not file for bankruptcy", "x_typ": "typical {v}", "s6_cap": "Both sides often point at the same problem, such as a very low market value. But XGBoost also uses variables the scorecard leaves out, such as EBIT / assets, industry and size. When the two PDs differ by more than a factor of two, the memo asks for a human review: C and E, two firms that went bankrupt, are both such cases.", "s7_h": "7. A credit memo written by an LLM", "s7_p1": "The last step hands each firm's facts (grade, PD, points per variable, reasons, the challenger's view) to a large language model, which writes a memo an analyst can read in a minute. It sees neither the firm's name nor the outcome, and it may not calculate anything. Click any number in the memo to see which entry in the facts it comes from.", "mm_src": "Where this number comes from", "mm_hint": "Click a highlighted number to see its source.", "mm_ok": "{n} numbers, all found in the facts", "s7_cap": "The six memos were written by Claude from the prompt and facts files in notebook 07, and pass the automatic checks: every number is found in the facts, the five headings are present and in order, each memo runs 170–230 words, and every key risk driver is mentioned.", "fl_A": "A · Red", "fl_B": "B · Red", "fl_C": "C · Amber", "fl_D": "D · Amber", "fl_E": "E · Green", "fl_F": "F · Green"}, "zh": {"cv_en": "英文简历", "cv_zh": "中文简历", "email": "邮箱", "exp_title": "实习经历", "exp1_t": "海通证券（现国泰海通证券）｜上海", "exp1_r": "债券融资部 · 债券业务线实习生", "exp2_t": "海通证券（现国泰海通证券）｜上海", "exp2_r": "债券融资部 · 股权业务线实习生", "about_1": "来悉尼科技大学读金融硕士（金融科技方向）之前，我本科学习投资学，并在上海海通证券债券融资部做过两段实习，参与过券商债、融资租赁债券发行和科创板 IPO 项目。一线底稿核查与发行人风险排查的经历，让我很清楚真实的信贷与承销判断是怎么落地的，也促使我持续用 Python 去搭建风险模型和尽调自动化工具。", "about_2": "我的工作语言是中文和英文。工作之外，我喜欢去安静的自然风光里走走，平时也打《反恐精英 2》，在队里担任指挥。", "light_Green": "绿灯", "light_Amber": "黄灯", "light_Red": "红灯", "g1": "极低风险", "g2": "很低风险", "g3": "低风险", "g4": "中等风险", "g5": "较高风险", "g6": "高风险", "g7": "很高风险", "h1_name": "张云旭", "side_role": "悉尼科技大学 金融硕士（金融科技方向）", "side_blurb": "专注信用风险建模、模型验证与金融流程自动化。", "nav_project": "信用风险项目", "nav_exp": "实习经历", "nav_course": "课程项目", "nav_about": "关于我", "essay_title": "一个可解释的信用模型，要付出多少代价？", "essay_intro1": "银行把钱借给一家公司之前，必须判断这家公司有多危险。大多数银行至今仍用评分卡：一张谁都能看懂、能核对的分数表。机器学习给公司排序更准，却说不出理由。", "essay_intro2": "这个项目用美国证监会（SEC）公开的上市公司数据，覆盖 2011–2024 财年，把两种方法都做了一遍，量化“看得懂”到底要付出多少代价。先一步一步看评分卡是怎么工作的。", "s1_h": "1. 银行看到了什么", "s1_p1": "从一家公司、一个年份开始。评分卡只看 6 个数字，来自它的财报和股价。下面可以在三家真实公司之间切换，它们都来自 2022–2024 财年，模型搭建时从没见过这些年份。", "s1_cap": "每条线上的白色刻度代表一家典型的未违约公司，圆点是你选中的公司。", "s1_p2": "切换一下这三家公司：红灯公司几乎每一条都落在典型公司不利的一侧，绿灯公司则相反。可是“不利”到底差多少？哪一条最要紧？", "s2_h": "2. 把每个数字变成分数", "s2_p1": "评分卡的办法是分组。拿“股权市值 / 总负债”来说，它衡量公司每欠 1 美元，股票值多少美元。把 1.9 万条训练样本按这个数字排序，切成 7 组，规律一下就出来了。", "s2_cap": "柱子高度：每组公司中，一年内违约的比例。柱子下方：这一组能拿到的分数。", "s2_p2": "股票价值不到每 1 美元负债 14 美分的公司，违约率约 6%，大约是平均水平的 6 倍；超过 2.17 美元的，大约 320 家里才有 1 家违约。每组按安全程度拿分，而且强制违约率只能单向变化（中间两组违约率相同，所以分数也相同），规则永远是“股权缓冲越厚，分数越高”。拖动滑块，让这家公司在各组之间移动。", "s2_live": "{value} 落在 {n} 组中的第 {bin} 组，得 {pts} 分。这一组里，一年内违约的公司占 {rate}。", "s3_h": "3. 把分数加起来", "s3_p1": "6 个数字都按同样的方式各自分组打分，然后简单相加：没有隐藏的交互，信贷员拿计算器就能核对。拖动下面任意一个数字，看总分怎么变。", "s3_cap": "每根条从该指标最差的一组（空）到最好的一组（满），右边是实际得分。如果某个数值超出了滑块范围，在你拖动那个滑块之前会保留原值。", "s3_p2": "总分换算成一年期违约概率（PD），PD 再对应 7 个评级之一：1–3 级是绿灯，4–5 级黄灯，6–7 级红灯。回到第 1 步换一家公司，或者在第 2 步拖动滑块，评级都会跟着变。", "s3_total": "总分", "s3_pd": "一年期违约概率", "s3_grade": "评级", "pts": "分", "group": "组", "f_red": "红灯公司（2022 财年）", "f_amber": "黄灯公司（2023 财年）", "f_green": "绿灯公司（2024 财年）", "v_mve_tl": "股权市值 / 总负债", "v_d_tl_ta": "负债率的年度变化", "typical": "典型", "foot": "本页面不会被搜索引擎收录。托管于 GitHub Pages。", "nav_projects": "其他项目", "nav_photos": "工作之外", "nav_home": "首页", "about_0": "我主要做量化信用风险方向的工作，把财务报表和真实业务数据做成可解释的模型与顺手的工具。", "feat_label": "代表项目", "feat_title": "一个可解释的信用模型，要付出多少代价？", "feat_lead": "银行用谁都看得懂的评分卡给借款人评级；机器学习排序更准，却说不出理由。该项目用美国证监会公开的 2011–2024 财年上市公司数据把两种方法都做了一遍，并按银行模型验证团队的标准逐项检验。", "n1": "评分卡的测试集 AUC，对比经典的 Altman Z 值", "n2": "相比 XGBoost 少的准确率，而且与评分卡的简单形式无关", "n3": "被标为红灯的公司占比，以及它们覆盖的次年违约占比", "feat_cap": "三家 2022–2024 财年的真实美国上市公司，由评分卡评级。1 级最安全，7 级风险最高。", "feat_cta": "进入交互式图解", "feat_code": "在 GitHub 上查看代码", "e1a": "<b>主动负债及券商债券项目：</b>深度参与海通证券、华鑫证券小公募，以及光大证券次级债、短期融资券的多轮申报发行，覆盖项目全流程：项目启动与立项；内核（撰写核查意见、尽调报告、内核意见回复、内核申请书等初稿）；上报（协助带教老师编制组卷文件）；监管反馈（起草反馈意见回复初稿）；发行；以及存续期管理（兑付兑息及重大事项提醒、年度受托管理报告、募集资金流水核查、信用风险排查）。", "e1b": "<b>交易所及协会产品：</b>全程参与海通恒信融资租赁公司中期票据、短期融资券的申报；负责基础及续发募集说明书撰写、尽职调查与全套底稿编制，并协助完成内核及质控整改意见回复。", "e1c": "<b>数据分析与流程优化：</b>结合 Wind 财务数据梳理发行人融资现状；搜集集团法务公开信息和上下游资料，整理尽调底稿；协助完成发行人风险排查及海通证券内部信用评级；用 Python 开发诚信核查自动化、底稿文件夹自动生成等工具，提升团队效率。", "e2p": "某锂电铜箔企业科创板 IPO 保荐承销项目，深度参与尽调、申报、审核问询及财务核查全流程。", "e2a": "<b>尽职调查：</b>参与完成 IPO 各章节尽调底稿制作；负责申报前询证函的制函、收发、控制表制作与动态更新、函证地址核验；参与员工花名册、社保公积金缴纳及银行流水核查，协助识别潜在合规与内控风险点。", "e2b": "<b>申报材料制作：</b>参与招股说明书、保荐工作报告、《关于发行人符合科创板定位要求的专项说明》等核心文件的撰写与多轮修订，确保信息披露完整、前后勾稽一致。", "e2c": "<b>质控内核及审核问询回复：</b>质控内核预审阶段负责主要客户、主要供应商相关问题的回复；首轮审核问询阶段参与客户结构、持续经营能力、研发费用归集等问题的回复撰写，协助搜集支撑证据并完善底稿。", "e2d": "<b>财务核查：</b>抽取会计凭证，执行销售与采购循环的凭证测试与穿行测试；协助函证的发出、收回与差异跟进，并整理归档为标准化底稿。", "proj_title": "其他项目", "p1_k": "课程项目", "p1_t": "用于组合构建的跨资产注意力 Transformer", "p1_s": "AI 驱动的投资与风险管理（悉尼科技大学）", "p1_d": "课程个人方案：在养老金基金现有的线性选股模型上加入跨资产注意力机制（基于 Kelly、Kuznetsov、Malamud 和 Xu 2025 年的 AI 资产定价研究），让每只股票的权重参考与它关联的股票。由于拿不到 CRSP 个股数据，项目用 50 个模拟市场检验机制和验证流程：信息确实在关联股票间传导时，扣除成本后的夏普比率从 0.99 提高到 1.75；不存在这种信息时，模型没有跑赢基线。", "p2_k": "小组项目", "p2_t": "五资产组合：构建、尾部风险与压力测试", "p2_s": "AI 驱动的投资与风险管理（悉尼科技大学）", "p2_d": "特斯拉、力拓、美国长期国债、黄金和以太坊的等权组合，以澳元计价。从下载的原始价格出发，依次修正八个数据和口径问题，夏普比率从 0.403 变为 0.677；再用四种方法估计 VaR 和 ES，做历史、假设和反向三类压力测试，最后给风险委员会一个明确建议。两人小组作业，详情页展示其中的数据、修正和尾部风险三部分。", "p3_k": "实习工具", "p3_t": "处理尽调底稿的 Python 小工具", "p3_s": "海通证券 · 债券业务线", "p3_d": "债券项目要对发行人、担保人、控股股东和董监高逐一做诚信核查，并按固定目录归档工作底稿。实习期间写过自动化核查和底稿目录生成的小工具；这里用一家虚构公司重新实现，演示完整流程。", "p4_k": "个人小作品", "p4_t": "浏览器里的 3D 圣诞树", "p4_s": "Three.js · Cloudflare Workers", "p4_d": "一个小作品，发个链接就能分享。", "p4_link": "打开圣诞树", "ph_title": "工作之外", "ph_intro": "我喜欢安静的自然风景，最好一大早就出发。这是路上拍的一些照片。", "ph_slot": "照片待补充", "back": "返回首页", "reset": "重置", "demo_fine": "模型用 2011–2018 财年训练，违约概率按 2011–2020 财年的平均水平校准。仅用于演示模型，不构成信贷决策。", "p_more": "查看详情", "p3_soon": "演示版开发中", "v_tl_ta": "总负债 / 总资产", "v_roa": "资产收益率（净利润 / 总资产）", "v_ltd_ta": "长期负债 / 总资产", "v_gross_margin": "毛利率", "nav_s4": "和机器学习比", "nav_s5": "审批线", "nav_s6": "两种解释", "nav_s7": "AI 备忘录", "s4_h": "4. 和机器学习比：差多少", "s4_p1": "评分卡好不好，要放在测试年份里和别的模型比。下面是 2021–2024 财年 11,393 个公司年度、153 次违约上的结果。累计准确率曲线（CAP）的读法：横轴是按风险从高到低排、被列入观察名单的公司比例，纵轴是其中已经抓到的违约公司比例。曲线越靠左上越好，随机名单是对角线。", "s4_p2": "XGBoost（全部变量）比评分卡高约 0.03 AUC，这个差距是真实的（95% 置信区间 +0.018 到 +0.047）。但只用同样 6 个变量时，XGBoost 反而略低于评分卡。差距全部来自更多的变量，而不是更复杂的模型形式。", "m_scorecard": "评分卡（6 个变量）", "m_xgb6": "XGBoost（同样 6 个变量）", "m_xgball": "XGBoost（20 个比率 + 行业）", "m_altman": "Altman Z 值（1968 年权重）", "ax_cap_x": "列入观察名单的公司比例", "ax_cap_y": "抓到的违约", "ax_roc_x": "误报率（被标记的未违约公司）", "ax_roc_y": "命中率（被标记的违约公司）", "s5_h": "5. 划一条审批线", "s5_p1": "银行实际用的是一条分数线：低于这个分数的公司进入观察名单。拖动分数线，看测试年份里会标记多少公司、抓到多少违约、误报多少家，以及把同样多的名额交给 XGBoost 能抓到多少。", "cut": "分数线", "c_flag": "被标记的公司", "c_caught": "抓到的违约", "c_false": "误报", "c_xgb": "同样名额下 XGBoost 抓到", "c_grade": "线内最高评级（<{c} 分）：{g}", "c_of": "占 {p}", "c_prec": "被标记公司中 {p} 违约", "s5_cap": "按评级划分时，红灯（6–7 级）标记了 10.8% 的公司，抓到 57% 的违约；黄灯和红灯合计标记 35%，抓到 88%。分数线越高，抓到的违约越多，误报也越多：这是一个业务取舍，模型只负责把代价算清楚。", "s6_h": "6. 同一家公司，两种解释", "s6_p1": "评分卡的理由是事先印好的扣分表；XGBoost 的理由要用 SHAP 事后算出来。选一家公司：左边是它在评分卡每个变量上丢了多少分，右边是 SHAP 显示每个变量把 XGBoost 的判断往违约方向推了多少（正数推向违约，负数推离违约）。", "x_left": "评分卡：各变量丢分", "x_right": "XGBoost：SHAP 贡献（对数几率）", "x_rest": "其余变量", "x_pdsc": "评分卡违约概率", "x_pdx": "XGBoost 违约概率", "x_reveal": "揭晓下一年的结果", "x_def": "下一年申请了破产", "x_nodef": "下一年没有申请破产", "x_typ": "典型 {v}", "s6_cap": "两边常常指向同样的问题，比如股权市值太低；但 XGBoost 还会用到评分卡没有的变量，例如 EBIT / 总资产、行业和规模。两个模型的违约概率相差两倍以上时，备忘录会建议人工复核：C 和 E 两家后来破产的公司都属于这种情况。", "s7_h": "7. 大语言模型写的信贷备忘录", "s7_p1": "最后一步，把每家公司的事实（评级、违约概率、各变量得分、扣分原因、挑战者模型的看法）交给大语言模型，写一份分析师一分钟能读完的备忘录。模型看不到公司名称，也看不到结果，不能自己计算任何数字。点击备忘录里任何一个数字，可以看到它对应事实表里的哪一项。", "mm_src": "数字来源", "mm_hint": "点一个高亮的数字查看来源。", "mm_ok": "{n} 个数字，全部能在事实表中找到", "s7_cap": "这六份备忘录由 Claude 根据 notebook 07 中的提示词和事实文件写成，并通过自动检查：每个数字都能在事实中找到，五个标题齐全且顺序正确，长度在 170–230 词之间，每个主要风险因素都被提到。", "fl_A": "A · 红灯", "fl_B": "B · 红灯", "fl_C": "C · 黄灯", "fl_D": "D · 黄灯", "fl_E": "E · 绿灯", "fl_F": "F · 绿灯"}}, PHOTOS = [{"src": null}, {"src": null}, {"src": null}, {"src": null}, {"src": null}];
+const ORDER = MODEL.variables.map(v => v.name);
+const V = Object.fromEntries(MODEL.variables.map(v => [v.name, v]));
+const RISK = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7"].map(c => getComputedStyle(document.documentElement).getPropertyValue(c).trim());
+const LIGHT = {Green: RISK[0], Amber: RISK[4], Red: RISK[6]};
+const binIndex = (v, x) => v.edges.slice(1, -1).filter(e => e < x).length;
+const pointsOf = (n, x) => (x === null || x === undefined || Number.isNaN(x)) ? V[n].points_missing : V[n].points[binIndex(V[n], x)];
+const scoreOf = vals => ORDER.reduce((s, n) => s + pointsOf(n, vals[n]), 0);
+function pdFromScore(s) {
+  const k = MODEL.scaling, old = 1 / (1 + Math.exp((s - k.offset) / k.factor));
+  return 1 / (1 + Math.exp(-(k.a + k.b * Math.log(old / (1 - old)))));
+}
+const gradeFor = pd => MODEL.grades.find(g => pd <= g.pd_upper) || MODEL.grades[6];
+const pct = pd => (pd * 100).toFixed(pd < 0.01 ? 2 : 1) + "%";
+function fmt(name, x) {
+  if (x === null || x === undefined) return lang === "zh" ? "缺失" : "n/a";
+  const f = V[name].format;
+  if (f === "x2") return x.toFixed(2) + "x";
+  if (f === "num2") return x.toFixed(2);
+  if (f === "pct1") return (x * 100).toFixed(1) + "%";
+  if (f === "pct0") return (x * 100).toFixed(0) + "%";
+  if (f === "delta2") return (x >= 0 ? "+" : "") + x.toFixed(2);
+  return (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + (lang === "zh" ? " 个百分点" : " pp");
+}
+
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+function render() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = T[lang][el.dataset.i18n]);
+  document.getElementById("lang").textContent = lang === "zh" ? "English" : "中文";
+  if (T[lang].doc_title) document.title = T[lang].doc_title;
+  renderPage();
+}
+function glow() {
+  // soft light that follows the mouse; desktop pointers only
+  const g = document.createElement("div");
+  g.className = "glow"; g.setAttribute("aria-hidden", "true");
+  document.body.prepend(g);
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = 0, x = 0, y = 0;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => { g.style.setProperty("--x", x + "px"); g.style.setProperty("--y", y + "px"); g.classList.add("on"); raf = 0; });
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => g.classList.remove("on"));
+}
+function boot() {
+  glow();
+  document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
+  const links = [...document.querySelectorAll(".nav a")].filter(a => a.getAttribute("href").startsWith("#"));
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section[id], main h3[id]").forEach(s => obs.observe(s));
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(renderPage, 150); });
+  render();
+}
+
+function renderPage() {
+  const pins = FIRMS.map((f, i) => { const g = gradeFor(pdFromScore(scoreOf(f.values)));
+    return `<div class="pin" style="left:${(g.grade - 0.5) / 7 * 100}%"><b>${scoreOf(f.values)}</b>${T[lang]["light_" + g.light]}</div>`; }).join("");
+  document.getElementById("pins").innerHTML = pins;
+  document.querySelectorAll("#scale span").forEach((s, i) => s.style.background = RISK[i]);
+  const cls = ["g1","g2","g3","g4","g5"];
+  document.getElementById("gallery").innerHTML = PHOTOS.map((p, i) =>
+    `<figure class="${cls[i % 5]}">${p.src ? `<img src="${p.src}" alt="${p[lang] || ""}" loading="lazy">` : ""}<figcaption>${p[lang] || T[lang].ph_slot}</figcaption></figure>`).join("");
+}
+boot();
+</script>
+</body>
+</html>
